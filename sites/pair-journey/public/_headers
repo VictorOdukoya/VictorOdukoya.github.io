@@ -3,3 +3,5 @@
 /deck/*
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow
+https://pair-journey.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,19 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import Privacy from '../../../../../src/components/pair-journey/legal/Privacy.astro';
+import PrivacyFr from '../../../../../src/components/pair-journey/legal/PrivacyFr.astro';
+import Terms from '../../../../../src/components/pair-journey/legal/Terms.astro';
+import TermsFr from '../../../../../src/components/pair-journey/legal/TermsFr.astro';
+import DeleteFr from '../../../../../src/components/pair-journey/legal/DeleteFr.astro';
+export function getStaticPaths() {
+  return [
+    {params:{section:'privacy',locale:undefined},props:{Document:Privacy}},
+    {params:{section:'privacy',locale:'fr'},props:{Document:PrivacyFr}},
+    {params:{section:'terms',locale:undefined},props:{Document:Terms}},
+    {params:{section:'terms',locale:'fr'},props:{Document:TermsFr}},
+    {params:{section:'delete-account',locale:'fr'},props:{Document:DeleteFr}},
+  ];
+}
+const { Document } = Astro.props;
+---
+<Document layout={Legal} product />

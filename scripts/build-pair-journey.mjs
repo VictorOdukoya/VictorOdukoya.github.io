@@ -1,28 +1,19 @@
-import { cp, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { build } from 'astro';
+import { cp, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-
-import { home } from './pair-journey-home.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist-pair-journey/', root);
-const temporary = await mkdtemp(
-  fileURLToPath(new URL('.pair-journey-build-', root)),
-);
-try {
-  await cp(new URL('sites/pair-journey/', root), temporary, {
-    recursive: true,
-  });
-  await mkdir(temporary + '/en');
-  await writeFile(temporary + '/index.html', home('de'));
-  await writeFile(temporary + '/en/index.html', home('en'));
-  for (const file of ['deck.js', 'languages.json']) {
-    await cp(
-      new URL('public/apps/pair-journey/deck/' + file, root),
-      temporary + '/deck/' + file,
-    );
-  }
-  await rm(output, { recursive: true, force: true });
-  await rename(temporary, output);
-} finally {
-  await rm(temporary, { recursive: true, force: true });
+await build({
+  root: fileURLToPath(new URL('sites/pair-journey/', root)),
+  configFile: false,
+  site: 'https://pairjourney.com',
+  outDir: fileURLToPath(output),
+  trailingSlash: 'always',
+});
+await mkdir(new URL('deck/', output), { recursive: true });
+for (const file of ['deck.js', 'languages.json']) {
+  await cp(new URL('public/apps/pair-journey/deck/' + file, root), new URL('deck/' + file, output));
 }
+await cp(new URL('public/app-ads.txt', root), new URL('app-ads.txt', output));
+await cp(new URL('sites/pair-journey/public/.well-known/', root), new URL('.well-known/', output), { recursive: true });

@@ -1,0 +1,45 @@
+---
+import Icon from '../components/Icon.astro';
+import { copy, homePath, helpPath, type Language } from '../data/copy';
+interface Props { lang?: string; title: string; description?: string; alternate?: string; noindex?: boolean; alternates?: boolean }
+const { lang = 'de', title, description, alternate, noindex, alternates } = Astro.props;
+const ui: Language = lang === 'de' ? 'de' : 'en';
+const c = lang === 'fr' ? { ...copy.en, modes: 'Modes de jeu', decks: 'Mes jeux', help: 'Aide', skip: 'Aller au contenu', appearance: 'Affichage', choices: ['Système','Clair','Sombre'], privacy: 'Confidentialité', terms: 'Conditions', imprint: 'Mentions légales', deletion: 'Supprimer le compte' } : copy[ui];
+const home = homePath(ui);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html><html lang={lang}>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <title>{title}</title>{description && <meta name="description" content={description}/>}
+  {noindex ? <meta name="robots" content="noindex,nofollow"/> : <link rel="canonical" href={canonical}/>}
+  {alternates && alternate && <>
+    <link rel="alternate" hreflang={ui} href={canonical}/>
+    <link rel="alternate" hreflang={ui==='de'?'en':'de'} href={new URL(alternate,Astro.site)}/>
+  </>}
+  <link rel="icon" href="/art/pj.webp"/><link rel="stylesheet" href="/site.css"/>
+  <script is:inline src="/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">{c.skip}</a>
+<header class="bar" lang={lang}><div class="wrap mast">
+  <a class="brand" href={home}><img src="/art/pj.webp" alt="" width="38" height="38"/>Pair Journey</a>
+  <nav aria-label={ui==='de'?'Hauptnavigation':'Main navigation'}>
+    <a href={home+'#modi'}>{c.modes}</a><a href={home+'#decks'}>{c.decks}</a><a href={helpPath(ui)}>{c.help}</a>
+  </nav>
+  <div class="tools">
+    <a class="mobile-help" href={helpPath(ui)} aria-label={c.help}><Icon name="help-circle-outline" size={21}/></a>
+    <label class="theme" title={c.appearance}><Icon name="contrast-outline" size={19}/><span class="sr">{c.appearance}</span>
+      <select id="theme-choice" aria-label={c.appearance}>{['auto','light','dark'].map((v,i)=><option value={v}>{c.choices[i]}</option>)}</select>
+    </label>
+    {alternate && <a class="language" href={alternate} hreflang={ui==='de'?'en':'de'} lang={ui==='de'?'en':'de'} aria-label={ui==='de'?'English':'Deutsch'}>{ui==='de'?'EN':'DE'}</a>}
+  </div>
+</div></header>
+<main id="main"><slot/></main>
+<footer lang={lang}><div class="wrap foot"><a class="brand" href={home}><img src="/art/pj.webp" alt="" width="30" height="30"/>Pair Journey</a><nav aria-label={ui==='de'?'Fußnavigation':'Footer'}>
+  <a href={helpPath(ui)}>{c.help}</a><a href={lang==='fr'?'/privacy/fr/':'/privacy/'}>{c.privacy}</a>
+  <a href={lang==='de'?'/terms/#de':lang==='fr'?'/terms/fr/':'/terms/#en'}>{c.terms}</a>
+  <a href={lang==='fr'?'/delete-account/fr/':lang==='de'?'/delete-account/':'/en/delete-account/'}>{c.deletion}</a>
+  <a href="https://victorodukoya.com/impressum/">{c.imprint}</a></nav></div></footer>
+</body></html>

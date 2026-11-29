@@ -1,0 +1,9 @@
+---
+import Help from '../components/Help.astro';
+export function getStaticPaths() {
+  return (['de','en'] as const).flatMap(lang => ['support','delete-account'].map(section => ({
+    params: { help: (lang === 'en' ? 'en/' : '') + section }, props: { lang, account: section === 'delete-account' },
+  })));
+}
+---
+<Help {...Astro.props} />

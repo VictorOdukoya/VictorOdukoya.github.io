@@ -1,6 +1,6 @@
 # Website hosting and release status
 
-Last reviewed: 17 November 2026
+Last reviewed: 29 November 2026
 
 ## Current hosting
 
@@ -18,7 +18,7 @@ Cloudflare Pages builds and publishes commits from the production branch. The do
 
 The site publishes the developer home page, app directory, Pair Journey product information, support contact, account deletion instructions, privacy information, terms, and legal notice. The app is pre-release. Store availability and purchase details must be updated when the app is approved for release.
 
-Only the current canonical pages are published. Old app-specific paths are removed and do not redirect.
+The portfolio links to the current product site. Existing store-linked corporate privacy, terms and deletion URLs continue to serve the shared documents and account service during the domain transition.
 
 ## Release procedure
 
@@ -37,6 +37,10 @@ This document records the website hosting configuration. It is not a legal revie
 
 ## Pair Journey product website
 
-The independent Cloudflare Pages project `pair-journey` serves the German and English product pages, a playable example, the deck invitation page, and the iOS and Android association files. The product hostname is `pairjourney.com`. The deployment is also available at [pair-journey.pages.dev](https://pair-journey.pages.dev/). The personal website hosts the company, support and legal pages.
+The independent Cloudflare Pages project `pair-journey` serves the product website in German and English, product help, the public deletion entry, the original app privacy and terms documents with their French editions, and complete deck invitations. The target hostname is `pairjourney.com`. The [Pages project address](https://pair-journey.pages.dev/) is usable during provisioning. Portfolio, publisher contacts, company website privacy, imprint and the verified online deletion transaction live on the developer domain.
 
-The product project uses **Direct Upload**. After checking out the website production branch, run `node scripts/build-pair-journey.mjs` and upload the **contents** of `dist-pair-journey/` to a new production deployment of the existing `pair-journey` project. Include the hidden `.well-known/` directory, `_headers` and `_redirects`. A Git push alone publishes the company site. For the product release, check both languages, a real deck invitation, and both association files at the custom hostname.
+Both sites are built with Astro from this repository. The product has its own routes, layout, theme and public directory at `sites/pair-journey/`. Existing legal bodies are shared under `src/components/pair-journey/legal/`. The same invitation client and advertising publisher record are copied to the product during the build. Each release has one owner for every legal document and one backend for deck shares.
+
+1. Run `npm ci`, `npm run lint`, `npm test`, `npm run build` and `npm run check:site` for the corporate host.
+2. Run `npm run build:product` and `npm run check:product`. Upload the contents of `dist-pair-journey/` to the existing `pair-journey` project's production deployment, including hidden `.well-known/`, `_headers` and `_redirects`. This project uses **Direct Upload**. Git pushes trigger the separate company site's deployment.
+3. Verify the public product host in light and dark mode, both languages, a real invitation, HTTPS association files, help, legal language links and the account-service link. The company-to-product links share `src/data/pair-journey.ts`; promote its origin to the branded host after live acceptance.

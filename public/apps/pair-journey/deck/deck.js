@@ -41,10 +41,12 @@ else {
     "com.victorodukoya.matchcards://deck/" + match[1] + "/" + match[2];
   open.textContent = t.openApp;
   open.hidden = false;
-  install.textContent = t.getApp;
-  install.hidden = false;
+  if (install) {
+    install.textContent = t.getApp;
+    install.hidden = false;
+  }
   if (/android/i.test(navigator.userAgent)) {
-    install.href =
+    if (install) install.href =
       "https://play.google.com/store/apps/details?id=com.victorodukoya.matchcards";
     open.href =
       "intent://deck/" +
@@ -52,7 +54,7 @@ else {
       "/" +
       match[2] +
       "#Intent;scheme=com.victorodukoya.matchcards;package=com.victorodukoya.matchcards;end";
-  } else if (/iPhone|iPad|Macintosh/i.test(navigator.userAgent))
+  } else if (install && /iPhone|iPad|Macintosh/i.test(navigator.userAgent))
     install.href = "https://apps.apple.com/app/id6826837847";
   try {
     const response = await fetch(
@@ -78,6 +80,8 @@ else {
         new Intl.NumberFormat(lang).format(deck.count),
       ) + (language ? " · " + language : "");
   } catch (error) {
-    meta.textContent = error.message === "missing" ? t.missing : t.failed;
+    const missing = error.message === "missing";
+    if (missing) open.hidden = true;
+    meta.textContent = missing ? t.missing : t.failed;
   }
 }

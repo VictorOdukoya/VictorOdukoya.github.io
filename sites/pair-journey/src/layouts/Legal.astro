@@ -1,0 +1,8 @@
+---
+import Shell from './Shell.astro';
+interface Props { title: string; description?: string; lastUpdated?: string; lang?: string }
+const {title, description, lastUpdated, lang = 'en'} = Astro.props;
+---
+<Shell lang={lang} title={title} description={description}><article class="wrap reading legal">
+  <h1>{title.split(' — ')[0]}</h1>{lastUpdated && <p class="muted">Last updated: {lastUpdated}</p>}<slot/>
+</article></Shell>
