@@ -10,14 +10,14 @@
     "dev": "astro dev",
     "start": "astro dev",
     "prebuild": "node scripts/clean-static-output.mjs",
-    "build": "astro build && node scripts/prepare-static-output.mjs",
+    "build": "node scripts/maintenance.mjs build corporate",
     "lint": "eslint src scripts tests && astro check",
     "test": "vitest run --coverage",
-    "check:site": "node scripts/check-built-site.mjs",
+    "check:site": "node scripts/maintenance.mjs check corporate",
     "preview": "astro preview",
     "astro": "astro",
-    "build:product": "node scripts/build-pair-journey.mjs",
-    "check:product": "node scripts/check-pair-journey.mjs"
+    "build:product": "node scripts/maintenance.mjs build product",
+    "check:product": "node scripts/maintenance.mjs check product"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
