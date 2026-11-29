@@ -1,8 +1,11 @@
 ---
 import Shell from './Shell.astro';
-interface Props { title: string; description?: string; lastUpdated?: string; lang?: string }
-const {title, description, lastUpdated, lang = 'en'} = Astro.props;
+import {copy} from '../data/copy';
+import type {Locale, Section} from '../data/routes';
+interface Props { title: string; description?: string; lastUpdated?: string; lang?: Locale }
+const {title, description, lastUpdated, lang='en'} = Astro.props;
+const section = Astro.url.pathname.split('/')[2] as Section;
 ---
-<Shell lang={lang} title={title} description={description}><article class="wrap reading legal">
-  <h1>{title.split(' — ')[0]}</h1>{lastUpdated && <p class="muted">Last updated: {lastUpdated}</p>}<slot/>
+<Shell {lang} {title} {description} {section}><article class="wrap reading legal">
+  <h1>{title.split(' — ')[0]}</h1>{lastUpdated && <p class="muted">{copy[lang].updated} · {lastUpdated}</p>}<slot/>
 </article></Shell>

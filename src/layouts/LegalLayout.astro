@@ -7,7 +7,7 @@ interface Props {
   title: string;
   description?: string;
   lastUpdated?: string;
-  lang?: string;
+  lang?: 'de' | 'en' | 'fr';
 }
 
 const { title, description, lastUpdated, lang } = Astro.props;
@@ -27,7 +27,7 @@ const { title, description, lastUpdated, lang } = Astro.props;
             {
               lastUpdated && (
                 <p class="text-sm text-gray-500 dark:text-gray-500">
-                  Last updated: {lastUpdated}
+                  {lang === 'de' ? 'Stand' : lang === 'fr' ? 'Mise à jour' : 'Last updated'} · {lastUpdated}
                 </p>
               )
             }

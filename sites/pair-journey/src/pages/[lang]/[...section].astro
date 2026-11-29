@@ -1,0 +1,25 @@
+---
+import Home from '../../components/Home.astro';
+import Help from '../../components/Help.astro';
+import Legal from '../../layouts/Legal.astro';
+import Privacy from '../../../../../src/components/pair-journey/legal/Privacy.astro';
+import PrivacyDe from '../../../../../src/components/pair-journey/legal/PrivacyDe.astro';
+import PrivacyFr from '../../../../../src/components/pair-journey/legal/PrivacyFr.astro';
+import Terms from '../../../../../src/components/pair-journey/legal/Terms.astro';
+import TermsFr from '../../../../../src/components/pair-journey/legal/TermsFr.astro';
+import DeleteFr from '../../../../../src/components/pair-journey/legal/DeleteFr.astro';
+import { locales, sections } from '../../data/routes';
+export function getStaticPaths() {
+  return locales.flatMap(lang => sections.map(section => ({
+    params: { lang, section: section === 'home' ? undefined : section }, props: { lang, section },
+  })));
+}
+const {lang,section} = Astro.props;
+const privacy = {de:PrivacyDe,en:Privacy,fr:PrivacyFr};
+const PrivacyDocument = privacy[lang];
+---
+{section==='home' ? <Home {lang}/> :
+ section==='privacy' ? <PrivacyDocument layout={Legal} product/> :
+ section==='terms' ? (lang==='fr' ? <TermsFr layout={Legal} product/> : <Terms layout={Legal} product {lang}/>) :
+ section==='delete-account' && lang==='fr' ? <DeleteFr layout={Legal} product/> :
+ <Help {lang} account={section==='delete-account'}/>}

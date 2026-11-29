@@ -1,5 +1,6 @@
 ---
-import { productLink } from './links';
+import { documentPath } from './links';
+import ArticleLanguages from './ArticleLanguages.astro';
 interface Props { layout: typeof import('../../../layouts/LegalLayout.astro').default; product?: boolean }
 const { layout: Layout, product = false } = Astro.props;
 
@@ -10,12 +11,12 @@ const playCanada = 'https://play.google.com/intl/fr_ca/about/play-terms/';
 ---
 
 <Layout lang="fr" title="Conditions d’utilisation de Pair Journey" description="Conditions de Pair Journey et de l’abonnement Pro en France et au Québec.">
-  <nav aria-label="Langue"><a href={productLink('/terms/pair-journey/#en', product)} lang="en">English</a> · <a href={productLink('/terms/pair-journey/#de', product)} lang="de">Deutsch</a></nav>
+  {!product && <ArticleLanguages lang="fr" section="terms"/>}
   <p>Pair Journey est un jeu d’apprentissage destiné aux adultes de 18 ans et plus. Le service est fourni par Victor Junior Olufunto Agbolade Odukoya, Pappelweg 4, 53177 Bonn, Allemagne. Pour toute question ou réclamation liée à l’application, écrivez à <a href="mailto:support@victorodukoya.com">support@victorodukoya.com</a>.</p>
 
   <h2>Apprentissage et sauvegarde</h2>
   <p>Vous pouvez apprendre et créer des cartes gratuitement sur votre appareil, sans compte. Des annonces peuvent s’afficher dans la version gratuite. Vous conservez vos droits sur vos contenus. Utilisez les cartes, textes ou autres contenus que vous avez le droit d’utiliser. Lorsque vous demandez une sauvegarde ou un traitement par l’IA, nous traitons le contenu nécessaire à cette opération.</p>
-  <p>Vos cartes et vos progrès sont enregistrés sur l’appareil. La sauvegarde en ligne est facultative et comprise dans Pro. Elle nécessite une connexion Internet et un compte Pair Journey. La restauration peut remplacer les données locales par celles de la sauvegarde choisie. Voyez la <a href={productLink('/privacy/pair-journey/fr/', product)}>politique de confidentialité</a>.</p>
+  <p>Vos cartes et vos progrès sont enregistrés sur l’appareil. La sauvegarde en ligne est facultative et comprise dans Pro. Elle nécessite une connexion Internet et un compte Pair Journey. La restauration peut remplacer les données locales par celles de la sauvegarde choisie. Voyez la <a href={documentPath('privacy', 'fr', product)}>politique de confidentialité</a>.</p>
 
   <h2 id="pro">Abonnement Pair Journey Pro</h2>
   <p>Pro est facturé chaque mois et se renouvelle automatiquement jusqu’à sa résiliation. Il comprend l’utilisation sans publicité, la sauvegarde en ligne et jusqu’à 150 générations par IA par compte et par mois d’abonnement payé. Le premier quota commence à l’achat. Chaque renouvellement mensuel confirmé ouvre un nouveau quota. Si vous résiliez, le quota restant est utilisable jusqu’à la fin de la période payée. Restaurer un achat ne renouvelle pas le quota.</p>

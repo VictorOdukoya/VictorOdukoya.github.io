@@ -1,13 +1,14 @@
 ---
 import Shell from '../layouts/Shell.astro';
 import Icon from './Icon.astro';
-import { copy, type Language } from '../data/copy';
-interface Props { lang: Language }
+import { copy } from '../data/copy';
+import type { Locale } from '../data/routes';
+interface Props { lang: Locale }
 const { lang } = Astro.props;
 const c = copy[lang];
 const modes = ['school','analytics','car-sport','stopwatch'];
 ---
-<Shell lang={lang} title={c.title} description={c.intro} alternate={lang==='de'?'/en/':'/'} alternates>
+<Shell lang={lang} title={c.title} description={c.intro}>
   <section class="hero wrap">
     <div class="hero-copy">
       <h1>{c.first}<br/><strong>{c.second}</strong></h1>
@@ -16,7 +17,7 @@ const modes = ['school','analytics','car-sport','stopwatch'];
         <a class="text-link" href="#decks">{c.decks}</a></div>
       <p class="release">{c.status}</p>
     </div>
-    <figure class="showcase" role="img" aria-label={c.example+' · Guten Abend / Bonsoir'}>
+    <figure class="showcase" role="img" aria-label={[c.example,c.leftWord,c.rightWord].join(' · ')}>
       <div class="stage-grid" aria-hidden="true"></div>
       <div class="stack" aria-hidden="true">
         <div class="back-card"></div>
@@ -24,22 +25,22 @@ const modes = ['school','analytics','car-sport','stopwatch'];
           <div class="cover-info"><span>{c.category} <span class="pair-total">· {c.pairCount}</span></span><b>{c.deckTitle}</b></div>
         </div>
       </div>
-      <div class="match-strip" aria-hidden="true"><div class="word"><small>{c.left}</small><b lang="de">Guten Abend</b></div>
+      <div class="match-strip" aria-hidden="true"><div class="word"><small>{c.left}</small><b lang={lang}>{c.leftWord}</b></div>
         <span class="match-check"><Icon name="checkmark" size={18}/></span>
-        <div class="word"><small>{c.right}</small><b lang="fr">Bonsoir</b></div></div>
+        <div class="word"><small>{c.right}</small><b lang={c.targetLang}>{c.rightWord}</b></div></div>
     </figure>
   </section>
   <section id="modi" class="modes-section"><div class="wrap">
     <h2>{c.modesHeading}</h2>
     <div class="mode-layout">
       <div class="mode-list">{modes.map((icon,i)=><article class={'mode mode-'+i}><span class="mode-icon"><Icon name={icon} size={25}/></span><div><h3>{c.modeNames[i]}</h3><p>{c.modeText[i]}</p></div></article>)}</div>
-      <figure class="game-figure"><img src="/art/game.webp" width="1024" height="720" loading="lazy" alt={lang==='de'?'Das echte Spielfeld im Querformat mit Kartenpaaren, Punkten, Kombo und Fehlern':'Actual landscape gameplay with matching cards, points, combo and mistakes'}/><figcaption>{lang==='de'?'Pair Journey im Spiel':'Inside Pair Journey'}</figcaption></figure>
+      <figure class="game-figure"><img src="/art/game.webp" width="1024" height="720" loading="lazy" alt={c.gameAlt}/><figcaption>{c.gameCaption}</figcaption></figure>
     </div>
   </div></section>
   <section id="decks" class="wrap material"><h2>{c.decksHeading}</h2>
     <div class="feature-grid">
       <article class="feature"><div class="tile-art manual" aria-hidden="true"><div class="note-lines"></div><Icon name="albums-outline" size={43}/></div><div class="tile-copy"><h3>{c.create}</h3><p>{c.createText}</p></div></article>
-      <article class="feature"><img src="/art/ai.webp" loading="lazy" width="800" height="180" alt=""/><div class="tile-copy"><h3>{c.ai}</h3><p>{c.aiText}</p></div></article>
+      <article class="feature"><picture><source media="(max-width:680px)" srcset="/art/ai-tile.webp"/><img src="/art/ai.webp" loading="lazy" width="1100" height="336" alt=""/></picture><div class="tile-copy"><h3>{c.ai}</h3><p>{c.aiText}</p></div></article>
       <article class="feature"><div class="tile-art sharing" aria-hidden="true"><span></span><Icon name="share-social-outline" size={41}/><span></span></div><div class="tile-copy"><h3>{c.share}</h3><p>{c.shareText}</p></div></article>
     </div>
     <aside class="pro-note"><Icon name="sparkles" size={22}/><div><h3>{c.pro}</h3><p>{c.proText}</p></div></aside>

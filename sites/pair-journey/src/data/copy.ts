@@ -1,12 +1,14 @@
 export const copy = {
   de: {
+    switchLanguage: 'Sprache wählen', nav: 'Hauptnavigation', foot: 'Fußnavigation', updated: 'Stand', missing: 'Seite nicht gefunden',
+    leftWord: 'Guten Abend', rightWord: 'Bonsoir', targetLang: 'fr', gameAlt: 'Spielfeld mit Kartenpaaren, Punkten, Kombo und Fehlern', gameCaption: 'Spielansicht auf Englisch',
     modes: 'Spielmodi', decks: 'Eigene Decks', help: 'Hilfe', support: 'Hilfe zu Pair Journey', skip: 'Zum Inhalt',
     appearance: 'Darstellung', choices: ['System', 'Hell', 'Dunkel'], imprint: 'Impressum', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', deletion: 'Konto löschen',
     title: 'Pair Journey – Lernen mit Kartenpaaren', first: 'Lernen mit', second: 'Kartenpaaren.',
     intro: 'Ein Wort und seine Übersetzung, ein Land und seine Hauptstadt. Mit Pair Journey verbindest du, was zusammengehört, und übst mit deinen eigenen Decks.',
     status: 'Für iOS und Android in Vorbereitung', explore: 'Spielmodi entdecken',
-    example: 'Ein Kartenpaar aus dem Französisch-Deck', deckTitle: 'Französisch A1', category: 'Sprachen', pairCount: '104 Paare', left: 'Deutsch', right: 'Français',
-    modesHeading: 'So spielst du', modesIntro: 'Wähle den Modus, der heute zu dir passt.',
+    example: 'Ein Kartenpaar aus dem Französisch-Deck', deckTitle: 'Französisch A1', category: 'Sprachen', pairCount: '104 Paare', left: 'Deutsch', right: 'Französisch',
+    modesHeading: 'So spielst du',
     modeNames: ['Lernen', 'Fokus', 'Rennen', 'Tempo'],
     modeText: ['Entdecke die Paare ohne Zeitdruck. Erklärungen und Beispiele helfen dir beim Einprägen.', 'Wiederhole fällige und schwierige Paare gezielt.', 'Verbinde die Paare so schnell du kannst und schlage deine Bestzeit.', 'Starte mit drei Herzen. Richtige Paare geben dir Zeit, Fehler kosten ein Leben.'],
     decksHeading: 'Dein Lernstoff als Deck', create: 'Selbst erstellen', createText: 'Trage deine Paare ein. Eigene Beispiele und Erklärungen helfen dir später beim Wiederholen.',
@@ -25,13 +27,15 @@ export const copy = {
     accountAction: 'Zum Löschantrag', accountProvider: 'Kontodienst von Victor Odukoya',
   },
   en: {
+    switchLanguage: 'Choose language', nav: 'Main navigation', foot: 'Footer navigation', updated: 'Last updated', missing: 'Page not found',
+    leftWord: 'Good evening', rightWord: 'Bonsoir', targetLang: 'fr', gameAlt: 'Landscape gameplay with matching cards, points, combo and mistakes', gameCaption: 'Inside Pair Journey',
     modes: 'Game modes', decks: 'Custom decks', help: 'Help', support: 'Pair Journey help', skip: 'Skip to content',
     appearance: 'Appearance', choices: ['System', 'Light', 'Dark'], imprint: 'Legal notice', privacy: 'Privacy', terms: 'Terms of use', deletion: 'Delete account',
     title: 'Pair Journey – Learn with matching cards', first: 'Learn with', second: 'matching cards.',
     intro: 'A word and its translation, a country and its capital. Match what belongs together and practise with decks made from your own material.',
     status: 'In development for iOS and Android', explore: 'Explore game modes',
-    example: 'A matching pair from the French deck', deckTitle: 'French A1', category: 'Languages', pairCount: '104 pairs', left: 'German', right: 'French',
-    modesHeading: 'How to play', modesIntro: 'Choose the mode that fits the way you want to practise.',
+    example: 'An example of an English–French pair', deckTitle: 'French', category: 'Languages', pairCount: 'A1', left: 'English', right: 'French',
+    modesHeading: 'How to play',
     modeNames: ['Study', 'Focus', 'Race', 'Tempo'],
     modeText: ['Learn the pairs at your own pace. Explanations and examples help them stick.', 'Revisit pairs that are due for review or need extra practice.', 'Match the pairs as quickly as you can and beat your personal best.', 'Start with three hearts. Matches buy you time and mistakes cost a life.'],
     decksHeading: 'Your material, your deck', create: 'Make your own', createText: 'Enter your pairs and add examples or explanations to revisit when you practise.',
@@ -49,7 +53,32 @@ export const copy = {
     accountSteps: ['Sign in to Pair Journey and open Settings → Sync → Delete account.', 'If you cannot access the app, use the online request or the email option. Never send your password or sign-in code.', 'Cancel any active subscription separately in the App Store or Google Play.'],
     accountAction: 'Open deletion request', accountProvider: 'Account service operated by Victor Odukoya',
   },
+
+
+  fr: {
+    switchLanguage: 'Choisir la langue', nav: 'Navigation principale', foot: 'Navigation de pied de page', updated: 'Mise à jour', missing: 'Page introuvable',
+    leftWord: 'Bonsoir', rightWord: 'Good evening', targetLang: 'en', gameAlt: 'Écran de jeu avec les paires, le score, le combo et les erreurs', gameCaption: 'Écran de jeu en anglais',
+    modes: 'Modes de jeu', decks: 'Mes jeux de cartes', help: 'Aide', support: 'Aide de Pair Journey', skip: 'Aller au contenu',
+    appearance: 'Affichage', choices: ['Système', 'Clair', 'Sombre'], imprint: 'Mentions légales', privacy: 'Confidentialité', terms: 'Conditions d’utilisation', deletion: 'Supprimer le compte',
+    title: 'Pair Journey – Apprendre par paires', first: 'Apprendre', second: 'par paires.',
+    intro: 'Un mot et sa traduction, un pays et sa capitale. Associez les cartes qui vont ensemble et entraînez-vous avec vos propres jeux.',
+    status: 'En préparation pour iOS et Android', explore: 'Découvrir les modes',
+    example: 'Un exemple de paire français–anglais', deckTitle: 'Anglais', category: 'Langues', pairCount: 'A1', left: 'Français', right: 'Anglais',
+    modesHeading: 'Comment jouer', modeNames: ['Étude', 'Révision', 'Course', 'Tempo'],
+    modeText: ['Découvrez les paires à votre rythme grâce aux explications et aux exemples.', 'Révisez les paires difficiles ou à revoir aujourd’hui.', 'Associez les cartes au plus vite pour battre votre record.', 'Vous partez avec trois cœurs. Une bonne paire vous fait gagner du temps, une erreur vous coûte une vie.'],
+    decksHeading: 'Vos leçons en cartes', create: 'Créer soi-même', createText: 'Saisissez vos paires et ajoutez des exemples et des explications pour les révisions.',
+    ai: 'Créer avec l’IA', aiText: 'Indiquez un sujet ou photographiez une page bien lisible. Le jeu créé apparaît directement dans votre bibliothèque.',
+    share: 'Partager un jeu entier', shareText: 'Envoyez un lien ou un code QR. Vos proches peuvent enregistrer leur propre copie du jeu.',
+    pro: 'Pair Journey Pro', proText: 'Jouez sans publicité, sauvegardez vos jeux en ligne et profitez de 150 générations par IA au maximum par mois d’abonnement payé.',
+    helpIntro: 'Vos questions sur les jeux partagés, votre compte et Pair Journey Pro.',
+    faq: [
+      ['Comment ouvrir un jeu partagé ?', 'Suivez le lien ou scannez le code QR. Choisissez « Ouvrir dans Pair Journey » pour ajouter le jeu à votre bibliothèque. Si le lien a été révoqué, demandez une nouvelle invitation.'],
+      ['Quelle photo choisir pour créer un jeu avec l’IA ?', 'Photographiez une page bien éclairée dont le texte est lisible, par exemple une liste de vocabulaire. Ouvrez ensuite le jeu enregistré pour vérifier ou modifier les paires.'],
+      ['Comment sauvegarder mes jeux ?', 'Avec Pro, connectez-vous et utilisez la synchronisation pour sauvegarder vos données et les restaurer sur un autre appareil.'],
+      ['Comment résilier Pro ?', 'Ouvrez les abonnements dans l’App Store ou Google Play avec le compte utilisé lors de l’achat.'],
+    ],
+    mail: 'Contacter l’assistance', account: 'Supprimer votre compte et vos données', accountIntro: 'Vous pouvez demander la suppression dans l’application ou auprès du service de gestion des comptes.',
+    accountSteps: ['Connectez-vous à Pair Journey, puis ouvrez Réglages → Synchronisation → Supprimer le compte.', 'Sans accès à l’application, utilisez la demande en ligne ou écrivez à l’assistance. Gardez votre mot de passe et vos codes de connexion confidentiels.', 'Résiliez séparément tout abonnement actif dans l’App Store ou Google Play.'],
+    accountAction: 'Ouvrir la demande de suppression', accountProvider: 'Service de gestion des comptes de Victor Odukoya',
+  },
 };
-export type Language = keyof typeof copy;
-export const homePath = (lang: Language) => lang === 'de' ? '/' : '/en/';
-export const helpPath = (lang: Language) => lang === 'de' ? '/support/' : '/en/support/';

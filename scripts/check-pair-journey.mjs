@@ -5,10 +5,26 @@ import { join } from 'node:path';
 const output = new URL('../dist-pair-journey/', import.meta.url);
 const read = path => readFileSync(new URL(path, output), 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/pairjourney\.com([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.ok(urls.includes('/privacy/fr/') && urls.includes('/en/delete-account/'));
+const locales = ['de','en','fr'];
+const sections = ['', 'support/', 'privacy/', 'terms/', 'delete-account/'];
+assert.deepEqual(new Set(urls), new Set(locales.flatMap(lang => sections.map(section => '/' + lang + '/' + section))));
 for (const route of [...urls, '/deck/']) {
   const html = read(route.slice(1) + 'index.html');
   assert.match(html, /id="main"/, route);
+  if (route !== '/deck/') {
+    const [, lang, ...suffix] = route.split('/');
+    assert.ok(html.includes('<html lang="'+lang+'"'), route);
+    for (const other of locales) {
+      const target = '/'+other+'/'+suffix.join('/');
+      assert.ok(html.includes('hreflang="'+other+'" href="https://pairjourney.com'+target+'"'), route+' alternate '+other);
+      assert.ok(html.includes('href="'+target+'" lang="'+other+'"'), route+' switch '+other);
+    }
+    if (route.includes('/privacy/') || route.includes('/terms/')) {
+      const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1];
+      for (const other of locales.filter(other => other !== lang)) assert.ok(!article.includes('lang="'+other+'"'), route);
+      assert.doesNotMatch(article, /<nav\b/, route);
+    }
+  }
   for (const [, reference] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
     const destination = new URL(reference, 'https://pairjourney.com');
     const asset = new URL('.' + destination.pathname, output);
@@ -19,7 +35,12 @@ for (const route of [...urls, '/deck/']) {
     }
   }
 }
-assert.match(read('delete-account/fr/index.html'), /<a href="\/en\/delete-account\/" lang="en">English<\/a>/);
+assert.match(read('en/index.html'), /<b lang="en">Good evening<\/b>/);
+assert.doesNotMatch(read('en/index.html'), /Guten Abend/);
+assert.match(read('fr/index.html'), /<b lang="fr">Bonsoir<\/b>/);
+assert.ok(!read('en/terms/index.html').includes('Nutzungsbedingungen für Pair Journey'));
+assert.ok(!read('en/privacy/index.html').includes('Vor dem Absenden'));
+for (const lang of locales) assert.ok(read(lang+'/privacy/index.html').includes('id="data-deletion"'));
 assert.ok(!readdirSync(output).includes('sample.js'));
 assert.equal(read('app-ads.txt'), readFileSync(new URL('../public/app-ads.txt', import.meta.url), 'utf8'));
 assert.ok(JSON.parse(read('.well-known/assetlinks.json')).length);

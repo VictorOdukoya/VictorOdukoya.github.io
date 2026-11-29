@@ -37,12 +37,14 @@ This document records the website hosting configuration. It is not a legal revie
 
 ## Pair Journey product website
 
-The independent Cloudflare Pages project `pair-journey` serves the product website in German and English, product help, the public deletion entry, the original app privacy and terms documents with their French editions, and complete deck invitations. The target hostname is `pairjourney.com`. The [Pages project address](https://pair-journey.pages.dev/) is usable during provisioning. Portfolio, publisher contacts, company website privacy, imprint and the verified online deletion transaction live on the developer domain.
+The independent Cloudflare Pages project `pair-journey` serves the product website in German, English and French, product help, the public deletion entry, the original app privacy and terms documents with their French editions, and complete deck invitations. The target hostname is `pairjourney.com`. The [Pages project address](https://pair-journey.pages.dev/) is usable during provisioning. Portfolio, publisher contacts, company website privacy, imprint and the verified online deletion transaction live on the developer domain.
 
 Both sites are built with Astro from this repository. The product has its own routes, layout, theme and public directory at `sites/pair-journey/`. Existing legal bodies are shared under `src/components/pair-journey/legal/`. The same invitation client and advertising publisher record are copied to the product during the build. Each release has one owner for every legal document and one backend for deck shares.
 
 1. Run `npm ci`, `npm run lint`, `npm test`, `npm run build` and `npm run check:site` for the corporate host.
 2. Run `npm run build:product` and `npm run check:product`. Upload the contents of `dist-pair-journey/` to the existing `pair-journey` project's production deployment, including hidden `.well-known/`, `_headers` and `_redirects`. This project uses **Direct Upload**. Git pushes trigger the separate company site's deployment.
-3. Verify the public product host in light and dark mode, both languages, a real invitation, HTTPS association files, help, legal language links and the account-service link. The company-to-product links share `src/data/pair-journey.ts`; promote its origin to the branded host after live acceptance.
+3. Verify the public product host in light and dark mode, all three languages, a real invitation, HTTPS association files, help, legal language links and the account-service link. The company-to-product links share `src/data/pair-journey.ts`; promote its origin to the branded host after live acceptance.
 
 The [desktop comparison](docs/qa/pair-journey/product-themes.jpg) shows the deployed product landing page with each system appearance. The November 2026 acceptance visited both themes at widths of 320, 390 and 1440 CSS pixels. Both a real invitation and its decoded QR address led to the same five-pair deck on the Duo simulator via Safari.
+
+Product pages use /de/, /en/ and /fr/, each with home, support, privacy, terms and delete-account routes. The language menu links to the equivalent document. The unprefixed /deck/ endpoint keeps the full invitation fragment when changing language. Former legal routes including /terms/#de and /terms/#en lead to their language-specific successors.

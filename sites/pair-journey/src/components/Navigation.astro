@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { copy } from '../data/copy';
+import { locales, names, page, type Section, type Locale } from '../data/routes';
+interface Props { lang: Locale; section: Section | 'invite' | 'missing'; part: 'header' | 'footer' }
+const { lang, section, part } = Astro.props;
+const c = copy[lang];
+const destination = (l: Locale) => section === 'invite' ? '/deck/?lang='+l : section === 'missing' ? '/'+l+'/404/' : page(l,section);
+---
+{part === 'header' ? <>
+<a class="skip" href="#main">{c.skip}</a>
+<header class="bar"><div class="wrap mast">
+  <a class="brand" href={page(lang)}><img src="/art/pj.webp" alt="" width="38" height="38"/>Pair Journey</a>
+  <nav aria-label={c.nav}><a href={page(lang)+'#modi'}>{c.modes}</a><a href={page(lang)+'#decks'}>{c.decks}</a><a href={page(lang,'support')}>{c.help}</a></nav>
+  <div class="tools">
+    <a class="mobile-help" href={page(lang,'support')} aria-label={c.help}><Icon name="help-circle-outline" size={21}/></a>
+    <label class="theme" title={c.appearance}><Icon name="contrast-outline" size={19}/><span class="sr">{c.appearance}</span>
+      <select id="theme-choice" aria-label={c.appearance}>{['auto','light','dark'].map((v,i)=><option value={v}>{c.choices[i]}</option>)}</select>
+    </label>
+    <details class="languages"><summary class="language" aria-label={c.switchLanguage} title={c.switchLanguage}>{lang.toUpperCase()} <span aria-hidden="true">▾</span></summary>
+      <ul>{locales.map(l=><li><a href={destination(l)} lang={l} hreflang={l} data-language={l} aria-current={l===lang?'page':undefined}>{names[l]}{l===lang && <Icon name="checkmark" size={16}/>}</a></li>)}</ul>
+    </details>
+  </div>
+</div></header>
+</> : <footer><div class="wrap foot">
+  <a class="brand" href={page(lang)}><img src="/art/pj.webp" alt="" width="30" height="30"/>Pair Journey</a>
+  <nav aria-label={c.foot}><a href={page(lang,'support')}>{c.help}</a><a href={page(lang,'privacy')}>{c.privacy}</a><a href={page(lang,'terms')}>{c.terms}</a><a href={page(lang,'delete-account')}>{c.deletion}</a><a href="https://victorodukoya.com/impressum/">{c.imprint}</a></nav>
+</div></footer>}

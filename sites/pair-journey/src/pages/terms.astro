@@ -1,0 +1,8 @@
+---
+import { locales, names, page } from '../data/routes';
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="robots" content="noindex"/><title>Pair Journey · Terms of use</title>
+<script is:inline>
+const target = location.hash === '#de' ? '/de/terms/' : '/en/terms/';
+location.replace(target + location.search + (['#de','#en'].includes(location.hash) ? '' : location.hash));
+</script></head><body><nav>{locales.map(l=><a href={page(l,'terms')} lang={l}>{names[l]}</a>)}</nav></body></html>

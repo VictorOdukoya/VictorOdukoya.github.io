@@ -2,7 +2,8 @@ const languages = await fetch("./languages.json").then((r) => r.json());
 const preferred = navigator.languages.map(
   (tag) => Intl.getCanonicalLocales(tag)[0],
 );
-const lang =
+const choice = new URLSearchParams(location.search).get("lang");
+const lang = (["de", "en", "fr"].includes(choice) && choice) ||
   preferred
     .map((tag) => {
       if (languages[tag]) return tag;
@@ -11,8 +12,9 @@ const lang =
       return tag.split("-")[0];
     })
     .find((tag) => languages[tag]) || "en";
-document.documentElement.lang = lang;
-document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+const deckContent = document.getElementById("deck-content") || document.documentElement;
+deckContent.lang = lang;
+deckContent.dir = lang === "ar" ? "rtl" : "ltr";
 const t = languages[lang];
 const title = document.getElementById("title");
 const meta = document.getElementById("meta");

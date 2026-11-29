@@ -104,7 +104,7 @@ figcaption { margin-top: .5rem; text-align: end; }
 .material { padding-block: clamp(44px,6vw,82px); }
 .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 28px; }
 .feature,.faq details,.invite-card { background: var(--surface); border: 1px solid var(--edge); border-bottom: 4px solid var(--bottom); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-.feature>img,.tile-art { width: 100%; height: clamp(74px,9vw,114px); object-fit: cover; }
+.feature>picture,.tile-art { width: 100%; height: clamp(74px,9vw,114px); object-fit: cover; }
 .tile-art { position: relative; isolation:isolate; display:flex; align-items:center; justify-content:center; gap:12px; overflow:hidden; }
 .manual { color: var(--link); background: var(--tint); }
 .manual .icon { transform: rotate(-10deg); }
@@ -170,7 +170,7 @@ footer { background: var(--surface); border-top: 1px solid var(--edge); }
   .mode-layout { gap: 25px; margin-top: 23px; }
   .feature-grid { gap: 14px; }
   .feature { display:grid; grid-template-columns: 26% 1fr; }
-  .feature>img,.tile-art { min-height: 100%; height: 100%; }
+  .feature>picture,.tile-art { min-height: 100%; height: 100%; }
   .tile-copy { padding: 16px; }
   .sharing>span:not(.icon) { display:none; }
   .pro-note { padding: 15px; align-items: start; }
@@ -183,3 +183,12 @@ footer { background: var(--surface); border-top: 1px solid var(--edge); }
 
 .mobile-help { display:none; }
 @media (max-width:680px) { .mobile-help { min-width:38px; min-height:42px; display:grid; place-items:center; color:var(--link); } }
+
+.feature>picture { display:block; overflow:hidden; }
+.feature>picture img { display:block; width:100%; height:100%; object-fit:cover; }
+.languages { position:relative; z-index:5; }
+.languages summary { display:flex; gap:.35rem; justify-content:center; align-items:center; padding-inline:.55rem; font-weight:800; list-style:none; cursor:pointer; }
+.languages summary::-webkit-details-marker { display:none; }
+.languages ul { position:absolute; inset-inline-end:0; top:100%; margin:6px 0 0; padding:5px; width:9rem; list-style:none; border:1px solid var(--edge); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); }
+.languages li a { display:flex; justify-content:space-between; align-items:center; min-height:40px; padding:0 .65rem; color:var(--ink); text-decoration:none; border-radius:8px; }
+.languages a[aria-current],.languages li a:hover { background:var(--tint); color:var(--link); }

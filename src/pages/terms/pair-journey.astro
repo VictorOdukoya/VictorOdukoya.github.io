@@ -3,3 +3,5 @@ import Layout from '../../layouts/LegalLayout.astro';
 import Document from '../../components/pair-journey/legal/Terms.astro';
 ---
 <Document layout={Layout} />
+
+<script is:inline>if (location.hash === "#de") location.replace("/terms/pair-journey/de/" + location.search);</script>
