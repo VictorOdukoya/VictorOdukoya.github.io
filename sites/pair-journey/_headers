@@ -1,0 +1,5 @@
+/.well-known/*
+  Content-Type: application/json
+/deck/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow

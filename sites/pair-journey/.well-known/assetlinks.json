@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.victorodukoya.matchcards",
+      "sha256_cert_fingerprints": [
+        "90:14:61:0E:C9:88:83:C3:E7:D5:B2:AD:F1:1E:0A:12:46:CA:30:4C:0E:16:18:B2:F3:3B:1C:68:5D:CA:26:B9"
+      ]
+    }
+  }
+]
