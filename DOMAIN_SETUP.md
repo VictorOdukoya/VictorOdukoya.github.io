@@ -44,3 +44,5 @@ Both sites are built with Astro from this repository. The product has its own ro
 1. Run `npm ci`, `npm run lint`, `npm test`, `npm run build` and `npm run check:site` for the corporate host.
 2. Run `npm run build:product` and `npm run check:product`. Upload the contents of `dist-pair-journey/` to the existing `pair-journey` project's production deployment, including hidden `.well-known/`, `_headers` and `_redirects`. This project uses **Direct Upload**. Git pushes trigger the separate company site's deployment.
 3. Verify the public product host in light and dark mode, both languages, a real invitation, HTTPS association files, help, legal language links and the account-service link. The company-to-product links share `src/data/pair-journey.ts`; promote its origin to the branded host after live acceptance.
+
+The [desktop comparison](docs/qa/pair-journey/product-themes.jpg) shows the deployed product landing page with each system appearance. The November 2026 acceptance visited both themes at widths of 320, 390 and 1440 CSS pixels. Both a real invitation and its decoded QR address led to the same five-pair deck on the Duo simulator via Safari.
