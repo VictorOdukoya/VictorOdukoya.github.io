@@ -34,3 +34,9 @@ Only the current canonical pages are published. Old app-specific paths are remov
 - Complete the app-store release checklist and device acceptance for the exact uploaded builds.
 
 This document records the website hosting configuration. It is not a legal review or confirmation that the app is ready for store release.
+
+## Pair Journey product website
+
+The independent Cloudflare Pages project `pair-journey` serves the German and English product pages, a playable example, the deck invitation page, and the iOS and Android association files. The product hostname is `pairjourney.com`. The deployment is also available at [pair-journey.pages.dev](https://pair-journey.pages.dev/). The personal website hosts the company, support and legal pages.
+
+The product project uses **Direct Upload**. After checking out the website production branch, run `node scripts/build-pair-journey.mjs` and upload the **contents** of `dist-pair-journey/` to a new production deployment of the existing `pair-journey` project. Include the hidden `.well-known/` directory, `_headers` and `_redirects`. A Git push alone publishes the company site. For the product release, check both languages, a real deck invitation, and both association files at the custom hostname.
