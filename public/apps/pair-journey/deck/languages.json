@@ -1,0 +1,170 @@
+{
+  "tr": {
+    "openApp": "Pair Journey ile aç",
+    "getApp": "Pair Journey’yi indir",
+    "missing": "Bağlantı geçersiz veya iptal edilmiş.",
+    "failed": "Bağlantını kontrol edip tekrar dene.",
+    "pairs": "Çift sayısı: {{count}}",
+    "share": "Desteyi paylaş"
+  },
+  "nl": {
+    "openApp": "Openen in Pair Journey",
+    "getApp": "Pair Journey downloaden",
+    "missing": "Deze link is ongeldig of ingetrokken.",
+    "failed": "Controleer je verbinding en probeer het opnieuw.",
+    "pairs": "Paren: {{count}}",
+    "share": "Set delen"
+  },
+  "ja": {
+    "openApp": "Pair Journeyで開く",
+    "getApp": "Pair Journeyを入手",
+    "missing": "リンクが無効か、すでに取り消されています。",
+    "failed": "接続を確認して、もう一度お試しください。",
+    "pairs": "ペア数：{{count}}",
+    "share": "デッキを共有"
+  },
+  "de": {
+    "openApp": "In Pair Journey öffnen",
+    "getApp": "Pair Journey laden",
+    "missing": "Dieser Link ist ungültig oder wurde widerrufen.",
+    "failed": "Das hat nicht geklappt. Prüfe die Verbindung und versuche es erneut.",
+    "pairs": "Paare: {{count}}",
+    "share": "Deck teilen"
+  },
+  "ru": {
+    "openApp": "Открыть в Pair Journey",
+    "getApp": "Скачать Pair Journey",
+    "missing": "Ссылка недействительна или отозвана.",
+    "failed": "Проверьте подключение и попробуйте ещё раз.",
+    "pairs": "Пар: {{count}}",
+    "share": "Поделиться колодой"
+  },
+  "pl": {
+    "openApp": "Otwórz w Pair Journey",
+    "getApp": "Pobierz Pair Journey",
+    "missing": "Link jest nieprawidłowy lub został unieważniony.",
+    "failed": "Sprawdź połączenie i spróbuj ponownie.",
+    "pairs": "Liczba par: {{count}}",
+    "share": "Udostępnij talię"
+  },
+  "uk": {
+    "openApp": "Відкрити в Pair Journey",
+    "getApp": "Завантажити Pair Journey",
+    "missing": "Посилання недійсне або відкликане.",
+    "failed": "Перевірте з’єднання та спробуйте ще раз.",
+    "pairs": "Пар: {{count}}",
+    "share": "Поділитися колодою"
+  },
+  "pt": {
+    "openApp": "Abrir no Pair Journey",
+    "getApp": "Obter Pair Journey",
+    "missing": "Esta ligação é inválida ou foi revogada.",
+    "failed": "Verifica a ligação à Internet e tenta novamente.",
+    "pairs": "Pares: {{count}}",
+    "share": "Partilhar baralho"
+  },
+  "en": {
+    "openApp": "Open in Pair Journey",
+    "getApp": "Get Pair Journey",
+    "missing": "This link is invalid or has been revoked.",
+    "failed": "Could not complete this action. Check your connection and try again.",
+    "pairs": "Pairs: {{count}}",
+    "share": "Share deck"
+  },
+  "pt-PT": {
+    "openApp": "Abrir no Pair Journey",
+    "getApp": "Obter Pair Journey",
+    "missing": "Esta ligação é inválida ou foi revogada.",
+    "failed": "Verifica a ligação à Internet e tenta novamente.",
+    "pairs": "Pares: {{count}}",
+    "share": "Partilhar baralho"
+  },
+  "it": {
+    "openApp": "Apri in Pair Journey",
+    "getApp": "Scarica Pair Journey",
+    "missing": "Il link non è valido o è stato revocato.",
+    "failed": "Controlla la connessione e riprova.",
+    "pairs": "Coppie: {{count}}",
+    "share": "Condividi mazzo"
+  },
+  "zh-Hans": {
+    "openApp": "在 Pair Journey 中打开",
+    "getApp": "获取 Pair Journey",
+    "missing": "链接无效或已撤销。",
+    "failed": "请检查网络连接，然后重试。",
+    "pairs": "配对数：{{count}}",
+    "share": "分享卡组"
+  },
+  "fr": {
+    "openApp": "Ouvrir dans Pair Journey",
+    "getApp": "Télécharger Pair Journey",
+    "missing": "Ce lien est invalide ou a été révoqué.",
+    "failed": "Vérifiez votre connexion et réessayez.",
+    "pairs": "Paires : {{count}}",
+    "share": "Partager le jeu"
+  },
+  "hi": {
+    "openApp": "Pair Journey में खोलें",
+    "getApp": "Pair Journey डाउनलोड करें",
+    "missing": "यह लिंक अमान्य है या रद्द कर दिया गया है।",
+    "failed": "अपना कनेक्शन जाँचें और दोबारा कोशिश करें।",
+    "pairs": "जोड़ियाँ: {{count}}",
+    "share": "डेक साझा करें"
+  },
+  "pt-BR": {
+    "openApp": "Abrir no Pair Journey",
+    "getApp": "Baixar Pair Journey",
+    "missing": "Este link é inválido ou foi revogado.",
+    "failed": "Confira sua conexão e tente novamente.",
+    "pairs": "Pares: {{count}}",
+    "share": "Compartilhar baralho"
+  },
+  "ko": {
+    "openApp": "Pair Journey에서 열기",
+    "getApp": "Pair Journey 다운로드",
+    "missing": "유효하지 않거나 취소된 링크입니다.",
+    "failed": "연결 상태를 확인하고 다시 시도하세요.",
+    "pairs": "짝 수: {{count}}",
+    "share": "덱 공유"
+  },
+  "vi": {
+    "openApp": "Mở trong Pair Journey",
+    "getApp": "Tải Pair Journey",
+    "missing": "Liên kết không hợp lệ hoặc đã bị thu hồi.",
+    "failed": "Hãy kiểm tra kết nối rồi thử lại.",
+    "pairs": "Số cặp: {{count}}",
+    "share": "Chia sẻ bộ thẻ"
+  },
+  "id": {
+    "openApp": "Buka di Pair Journey",
+    "getApp": "Unduh Pair Journey",
+    "missing": "Tautan tidak valid atau telah dicabut.",
+    "failed": "Periksa koneksi dan coba lagi.",
+    "pairs": "Jumlah pasangan: {{count}}",
+    "share": "Bagikan dek"
+  },
+  "es": {
+    "openApp": "Abrir en Pair Journey",
+    "getApp": "Descargar Pair Journey",
+    "missing": "Este enlace no es válido o se ha revocado.",
+    "failed": "Comprueba tu conexión y vuelve a intentarlo.",
+    "pairs": "Pares: {{count}}",
+    "share": "Compartir mazo"
+  },
+  "ar": {
+    "openApp": "فتح في Pair Journey",
+    "getApp": "تنزيل Pair Journey",
+    "missing": "هذا الرابط غير صالح أو تم إلغاؤه.",
+    "failed": "تحقق من اتصالك ثم أعد المحاولة.",
+    "pairs": "عدد الأزواج: {{count}}",
+    "share": "مشاركة المجموعة"
+  },
+  "zh-Hant": {
+    "openApp": "在 Pair Journey 中開啟",
+    "getApp": "取得 Pair Journey",
+    "missing": "連結無效或已撤銷。",
+    "failed": "請檢查網路連線後再試一次。",
+    "pairs": "配對數：{{count}}",
+    "share": "分享牌組"
+  }
+}

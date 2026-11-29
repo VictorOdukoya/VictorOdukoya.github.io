@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["QAZ7J68UJX.com.victorodukoya.matchcards"],
+        "components": [{ "/": "/apps/pair-journey/deck/*" }]
+      }
+    ]
+  }
+}
