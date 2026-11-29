@@ -35,6 +35,10 @@ for (const route of [...urls, '/deck/']) {
     }
   }
 }
+for (const lang of locales) {
+  const game = lang === 'en' ? '/art/game.webp' : '/art/game-'+lang+'.webp';
+  assert.ok(read(lang+'/index.html').includes('src="'+game+'"'), lang+' gameplay screenshot');
+}
 assert.match(read('en/index.html'), /<b lang="en">Good evening<\/b>/);
 assert.doesNotMatch(read('en/index.html'), /Guten Abend/);
 assert.match(read('fr/index.html'), /<b lang="fr">Bonsoir<\/b>/);

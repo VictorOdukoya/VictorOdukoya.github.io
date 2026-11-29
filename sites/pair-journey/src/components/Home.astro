@@ -34,7 +34,7 @@ const modes = ['school','analytics','car-sport','stopwatch'];
     <h2>{c.modesHeading}</h2>
     <div class="mode-layout">
       <div class="mode-list">{modes.map((icon,i)=><article class={'mode mode-'+i}><span class="mode-icon"><Icon name={icon} size={25}/></span><div><h3>{c.modeNames[i]}</h3><p>{c.modeText[i]}</p></div></article>)}</div>
-      <figure class="game-figure"><img src="/art/game.webp" width="1024" height="720" loading="lazy" alt={c.gameAlt}/><figcaption>{c.gameCaption}</figcaption></figure>
+      <figure class="game-figure"><img src={lang==='en' ? '/art/game.webp' : '/art/game-'+lang+'.webp'} width="1054" height="748" loading="lazy" alt={c.gameAlt}/><figcaption>{c.gameCaption}</figcaption></figure>
     </div>
   </div></section>
   <section id="decks" class="wrap material"><h2>{c.decksHeading}</h2>

@@ -1,7 +1,7 @@
 export const copy = {
   de: {
     switchLanguage: 'Sprache wählen', nav: 'Hauptnavigation', foot: 'Fußnavigation', updated: 'Stand', missing: 'Seite nicht gefunden',
-    leftWord: 'Guten Abend', rightWord: 'Bonsoir', targetLang: 'fr', gameAlt: 'Spielfeld mit Kartenpaaren, Punkten, Kombo und Fehlern', gameCaption: 'Spielansicht auf Englisch',
+    leftWord: 'Guten Abend', rightWord: 'Bonsoir', targetLang: 'fr', gameAlt: 'Spielfeld mit Kartenpaaren, Punkten, Kombo und Fehlern', gameCaption: 'Eine Lernrunde mit den Hauptstädten der Welt',
     modes: 'Spielmodi', decks: 'Eigene Decks', help: 'Hilfe', support: 'Hilfe zu Pair Journey', skip: 'Zum Inhalt',
     appearance: 'Darstellung', choices: ['System', 'Hell', 'Dunkel'], imprint: 'Impressum', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', deletion: 'Konto löschen',
     title: 'Pair Journey – Lernen mit Kartenpaaren', first: 'Lernen mit', second: 'Kartenpaaren.',
@@ -28,7 +28,7 @@ export const copy = {
   },
   en: {
     switchLanguage: 'Choose language', nav: 'Main navigation', foot: 'Footer navigation', updated: 'Last updated', missing: 'Page not found',
-    leftWord: 'Good evening', rightWord: 'Bonsoir', targetLang: 'fr', gameAlt: 'Landscape gameplay with matching cards, points, combo and mistakes', gameCaption: 'Inside Pair Journey',
+    leftWord: 'Good evening', rightWord: 'Bonsoir', targetLang: 'fr', gameAlt: 'Landscape gameplay with matching cards, points, combo and mistakes', gameCaption: 'A round with the world capitals deck',
     modes: 'Game modes', decks: 'Custom decks', help: 'Help', support: 'Pair Journey help', skip: 'Skip to content',
     appearance: 'Appearance', choices: ['System', 'Light', 'Dark'], imprint: 'Legal notice', privacy: 'Privacy', terms: 'Terms of use', deletion: 'Delete account',
     title: 'Pair Journey – Learn with matching cards', first: 'Learn with', second: 'matching cards.',
@@ -57,7 +57,7 @@ export const copy = {
 
   fr: {
     switchLanguage: 'Choisir la langue', nav: 'Navigation principale', foot: 'Navigation de pied de page', updated: 'Mise à jour', missing: 'Page introuvable',
-    leftWord: 'Bonsoir', rightWord: 'Good evening', targetLang: 'en', gameAlt: 'Écran de jeu avec les paires, le score, le combo et les erreurs', gameCaption: 'Écran de jeu en anglais',
+    leftWord: 'Bonsoir', rightWord: 'Good evening', targetLang: 'en', gameAlt: 'Écran de jeu avec les paires, le score, le combo et les erreurs', gameCaption: 'Une partie avec les capitales du monde',
     modes: 'Modes de jeu', decks: 'Mes jeux de cartes', help: 'Aide', support: 'Aide de Pair Journey', skip: 'Aller au contenu',
     appearance: 'Affichage', choices: ['Système', 'Clair', 'Sombre'], imprint: 'Mentions légales', privacy: 'Confidentialité', terms: 'Conditions d’utilisation', deletion: 'Supprimer le compte',
     title: 'Pair Journey – Apprendre par paires', first: 'Apprendre', second: 'par paires.',
