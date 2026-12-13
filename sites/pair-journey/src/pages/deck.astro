@@ -1,7 +1,29 @@
 ---
 import Shell from '../layouts/Shell.astro';
+
+const preview = {
+  title: 'Pair Journey',
+  description: 'Geteiltes Deck öffnen · Open a shared deck · Ouvrir un jeu partagé',
+  url: new URL('/deck/', Astro.site).href,
+  image: new URL('/art/deck-preview.jpg', Astro.site).href,
+};
 ---
-<Shell lang="en" title="Pair Journey · Deck" section="invite">
+<Shell lang="en" title="Pair Journey · Deck" description={preview.description} section="invite">
+  <Fragment slot="head">
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content={preview.title}/>
+    <meta property="og:description" content={preview.description}/>
+    <meta property="og:url" content={preview.url}/>
+    <meta property="og:site_name" content="Pair Journey"/>
+    <meta property="og:image" content={preview.image}/>
+    <meta property="og:image:type" content="image/jpeg"/>
+    <meta property="og:image:width" content="680"/>
+    <meta property="og:image:height" content="272"/>
+    <meta property="og:image:alt" content="Illustrated Pair Journey deck cover"/>
+    <meta property="og:locale" content="en_US"/>
+    <meta property="og:locale:alternate" content="de_DE"/>
+    <meta property="og:locale:alternate" content="fr_FR"/>
+  </Fragment>
   <section class="wrap invite"><article class="invite-card" id="deck-content">
     <img class="invite-image" src="/art/languages.webp" alt="" width="680" height="272"/>
     <div class="invite-body"><h1 id="title" dir="auto">Pair Journey</h1><p id="meta" aria-live="polite"></p>

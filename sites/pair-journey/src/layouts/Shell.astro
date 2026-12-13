@@ -13,6 +13,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   {sharedEntry ? <meta name="robots" content="noindex,nofollow"/> : <>
     <link rel="canonical" href={canonical}/>{locales.map(l=><link rel="alternate" hreflang={l} href={new URL(page(l,section),Astro.site)}/>)}
   </>}
+  <slot name="head"/>
   <link rel="icon" href="/art/pj.webp"/><link rel="stylesheet" href="/site.css"/>
   <script is:inline src="/theme.js"></script>
 </head>

@@ -1,0 +1,46 @@
+---
+interface Props { lang?: 'de' | 'en' | 'fr' }
+const { lang = 'de' } = Astro.props;
+const labels = {
+  de: {
+    provider: 'Angaben gemäß § 5 DDG',
+    activity: 'Softwareentwicklung und digitale Dienste',
+    country: 'Deutschland',
+    contact: 'Kontakt',
+    taxId: 'Umsatzsteuer-ID',
+    taxDescription: 'Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz',
+  },
+  en: {
+    provider: 'Provider information under Section 5 DDG',
+    activity: 'Software development and digital services',
+    country: 'Germany',
+    contact: 'Contact',
+    taxId: 'VAT identification number',
+    taxDescription: 'VAT identification number under Section 27a of the German VAT Act',
+  },
+  fr: {
+    provider: 'Informations sur l’éditeur selon l’article 5 du DDG',
+    activity: 'Développement de logiciels et services numériques',
+    country: 'Allemagne',
+    contact: 'Contact',
+    taxId: 'Numéro d’identification à la TVA',
+    taxDescription: 'Numéro d’identification à la TVA selon l’article 27a de la loi allemande sur la TVA',
+  },
+}[lang];
+const email = 'support@victorodukoya.com';
+---
+
+<h2>{labels.provider}</h2>
+<p>
+  <strong>Victor Junior Olufunto Agbolade Odukoya</strong><br />
+  {labels.activity}<br />
+  Pappelweg 4<br />
+  53177 Bonn<br />
+  {labels.country}
+</p>
+
+<h2>{labels.contact}</h2>
+<p><a href={'mailto:' + email}>{email}</a></p>
+
+<h2>{labels.taxId}</h2>
+<p>{labels.taxDescription}<br />DE460899458</p>

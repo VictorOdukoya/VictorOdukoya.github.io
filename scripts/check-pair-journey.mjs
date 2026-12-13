@@ -6,7 +6,7 @@ const output = new URL('../dist-pair-journey/', import.meta.url);
 const read = path => readFileSync(new URL(path, output), 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/pairjourney\.com([^<]+)<\/loc>/g)].map(match => match[1]);
 const locales = ['de','en','fr'];
-const sections = ['', 'support/', 'privacy/', 'terms/', 'delete-account/'];
+const sections = ['', 'support/', 'privacy/', 'terms/', 'delete-account/', 'impressum/'];
 assert.deepEqual(new Set(urls), new Set(locales.flatMap(lang => sections.map(section => '/' + lang + '/' + section))));
 for (const route of [...urls, '/deck/']) {
   const html = read(route.slice(1) + 'index.html');
@@ -14,12 +14,13 @@ for (const route of [...urls, '/deck/']) {
   if (route !== '/deck/') {
     const [, lang, ...suffix] = route.split('/');
     assert.ok(html.includes('<html lang="'+lang+'"'), route);
+    assert.ok(html.includes('href="/'+lang+'/impressum/"'), route + ' local provider link');
     for (const other of locales) {
       const target = '/'+other+'/'+suffix.join('/');
       assert.ok(html.includes('hreflang="'+other+'" href="https://pairjourney.com'+target+'"'), route+' alternate '+other);
       assert.ok(html.includes('href="'+target+'" lang="'+other+'"'), route+' switch '+other);
     }
-    if (route.includes('/privacy/') || route.includes('/terms/')) {
+    if (route.includes('/privacy/') || route.includes('/terms/') || route.includes('/impressum/')) {
       const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1];
       for (const other of locales.filter(other => other !== lang)) assert.ok(!article.includes('lang="'+other+'"'), route);
       assert.doesNotMatch(article, /<nav\b/, route);
@@ -35,10 +36,27 @@ for (const route of [...urls, '/deck/']) {
     }
   }
 }
+const guestIntro = {
+  de: /kostenlos und ohne Konto mit fertigen Decks/,
+  en: /Start for free with a ready-made deck[^.]+without creating an account/,
+  fr: /gratuitement et sans compte avec des jeux de cartes/,
+};
 for (const lang of locales) {
   const game = lang === 'en' ? '/art/game.webp' : '/art/game-'+lang+'.webp';
-  assert.ok(read(lang+'/index.html').includes('src="'+game+'"'), lang+' gameplay screenshot');
+  const home = read(lang+'/index.html');
+  assert.ok(home.includes('src="'+game+'"'), lang+' gameplay screenshot');
+  assert.match(home, guestIntro[lang], lang+' guest starter decks');
+  assert.ok(read(lang+'/impressum/index.html').includes('href="mailto:support@victorodukoya.com"'));
 }
+const inviteHtml = read('deck/index.html');
+const inviteHead = inviteHtml.match(/<head>([\s\S]*?)<\/head>/)[1];
+assert.match(inviteHead, /property="og:title" content="Pair Journey"/);
+assert.match(inviteHead, /property="og:description" content="Geteiltes Deck öffnen · Open a shared deck · Ouvrir un jeu partagé"/);
+assert.match(inviteHead, /property="og:url" content="https:\/\/pairjourney\.com\/deck\/"/);
+assert.match(inviteHead, /property="og:image" content="https:\/\/pairjourney\.com\/art\/deck-preview\.jpg"/);
+assert.match(inviteHtml, /id="title" dir="auto">Pair Journey<\/h1>/);
+assert.doesNotMatch(inviteHead, /\?[^"\s]+|#[^"\s]+/);
+assert.equal(readFileSync(new URL('art/deck-preview.jpg', output)).readUInt16BE(), 0xffd8, 'preview image is a JPEG');
 assert.match(read('en/index.html'), /<b lang="en">Good evening<\/b>/);
 assert.doesNotMatch(read('en/index.html'), /Guten Abend/);
 assert.match(read('fr/index.html'), /<b lang="fr">Bonsoir<\/b>/);

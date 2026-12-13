@@ -8,6 +8,8 @@ import PrivacyFr from '../../../../../src/components/pair-journey/legal/PrivacyF
 import Terms from '../../../../../src/components/pair-journey/legal/Terms.astro';
 import TermsFr from '../../../../../src/components/pair-journey/legal/TermsFr.astro';
 import DeleteFr from '../../../../../src/components/pair-journey/legal/DeleteFr.astro';
+import ProviderIdentity from '../../../../../src/components/common/ProviderIdentity.astro';
+import { copy } from '../../data/copy';
 import { locales, sections } from '../../data/routes';
 export function getStaticPaths() {
   return locales.flatMap(lang => sections.map(section => ({
@@ -21,5 +23,6 @@ const PrivacyDocument = privacy[lang];
 {section==='home' ? <Home {lang}/> :
  section==='privacy' ? <PrivacyDocument layout={Legal} product/> :
  section==='terms' ? (lang==='fr' ? <TermsFr layout={Legal} product/> : <Terms layout={Legal} product {lang}/>) :
+ section==='impressum' ? <Legal {lang} title={copy[lang].imprint + ' — Pair Journey'}><ProviderIdentity {lang}/></Legal> :
  section==='delete-account' && lang==='fr' ? <DeleteFr layout={Legal} product/> :
  <Help {lang} account={section==='delete-account'}/>}

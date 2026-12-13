@@ -21,4 +21,8 @@ assert(readFileSync(resolve(root, 'sitemap.xml'), 'utf8').includes('https://vict
 assert(statSync(resolve(root, 'robots.txt')).isFile());
 assert.doesNotMatch(readFileSync(resolve(root, 'apps/index.html'), 'utf8'), /Coming Soon|Web Prototype/, 'App list contains a placeholder');
 assert.match(readFileSync(resolve(root, '404.html'), 'utf8'), /name="robots" content="noindex"/, 'Missing a non-indexable 404 page');
+const product = readFileSync(resolve(root, 'apps/pair-journey/index.html'), 'utf8');
+assert.match(product, /href="https:\/\/pairjourney\.com\/en\/"/);
+assert.match(product, /href="https:\/\/pairjourney\.com\/en\/support\/"/);
+assert.doesNotMatch(product, /pair-journey\.pages\.dev/);
 console.log(`${routes.length} core pages: metadata, internal links/assets, contacts, sitemap and self-hosted fonts checked.`);
