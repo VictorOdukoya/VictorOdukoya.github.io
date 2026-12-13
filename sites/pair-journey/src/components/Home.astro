@@ -43,6 +43,13 @@ const modes = ['school','analytics','car-sport','stopwatch'];
       <article class="feature"><picture><source media="(max-width:680px)" srcset="/art/ai-tile.webp"/><img src="/art/ai.webp" loading="lazy" width="1100" height="336" alt=""/></picture><div class="tile-copy"><h3>{c.ai}</h3><p>{c.aiText}</p></div></article>
       <article class="feature"><div class="tile-art sharing" aria-hidden="true"><span></span><Icon name="share-social-outline" size={41}/><span></span></div><div class="tile-copy"><h3>{c.share}</h3><p>{c.shareText}</p></div></article>
     </div>
-    <aside class="pro-note"><Icon name="sparkles" size={22}/><div><h3>{c.pro}</h3><p>{c.proText}</p></div></aside>
+    <aside class="pro-note">
+      <Icon name="sparkles" size={22}/>
+      <div>
+        <h3>{c.pro}</h3>
+        <p>{c.proText}</p>
+        <p>{c.proTrialText}</p>
+      </div>
+    </aside>
   </section>
 </Shell>
