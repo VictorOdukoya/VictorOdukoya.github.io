@@ -1,6 +1,6 @@
 ---
-interface Props { lang?: 'de' | 'en' | 'fr' }
-const { lang = 'de' } = Astro.props;
+interface Props { lang?: 'de' | 'en' | 'fr'; email?: string }
+const { lang = 'de', email = 'support@victorodukoya.com' } = Astro.props;
 const labels = {
   de: {
     provider: 'Angaben gemäß § 5 DDG',
@@ -27,7 +27,6 @@ const labels = {
     taxDescription: 'Numéro d’identification à la TVA selon l’article 27a de la loi allemande sur la TVA',
   },
 }[lang];
-const email = 'support@victorodukoya.com';
 ---
 
 <h2>{labels.provider}</h2>

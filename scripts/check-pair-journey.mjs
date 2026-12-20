@@ -46,7 +46,7 @@ for (const lang of locales) {
   const home = read(lang+'/index.html');
   assert.ok(home.includes('src="'+game+'"'), lang+' gameplay screenshot');
   assert.match(home, guestIntro[lang], lang+' guest starter decks');
-  assert.ok(read(lang+'/impressum/index.html').includes('href="mailto:support@victorodukoya.com"'));
+  assert.ok(read(lang+'/impressum/index.html').includes('href="mailto:support@pairjourney.com"'));
 }
 const inviteHtml = read('deck/index.html');
 const inviteHead = inviteHtml.match(/<head>([\s\S]*?)<\/head>/)[1];
