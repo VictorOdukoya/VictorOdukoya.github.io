@@ -2,7 +2,7 @@
 import PageHeader from '../components/common/PageHeader.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 
-const deletionEmail = 'support@victorodukoya.com';
+const deletionEmail = 'support@pairjourney.com';
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
 const supabasePublishableKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 const canDeleteOnline = Boolean(supabaseUrl && supabasePublishableKey);
@@ -94,7 +94,7 @@ const requestHref = `mailto:${deletionEmail}?subject=${mailSubject}&body=${mailB
             <li>Deleting your Pair Journey account does not cancel an Apple App Store or Google Play subscription. Cancel it separately in the store where you subscribed.</li>
           </ul>
           <p class="text-gray-600 dark:text-gray-300 mt-5">
-            To delete only the cloud backup, keep your account and follow the instructions in the <a class="link-underline" href="/privacy/pair-journey/#data-deletion">Pair Journey privacy policy</a> for details about data handling and deletion.{' '}<a class="link-underline" href="/support">Contact support</a> if you need help.
+            To delete only the cloud backup, keep your account and follow the instructions in the <a class="link-underline" href="https://pairjourney.com/en/privacy/#data-deletion">Pair Journey privacy policy</a> for details about data handling and deletion.{' '}<a class="link-underline" href="https://pairjourney.com/en/support/">Contact Pair Journey support</a> if you need help.
           </p>
         </section>
       </div>

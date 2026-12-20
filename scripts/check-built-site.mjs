@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve('dist');
-const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'support/index.html', 'delete-account/index.html', 'privacy/index.html', 'privacy/pair-journey/index.html', 'terms/index.html', 'impressum/index.html'];
+const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'support/index.html', 'delete-account/index.html', 'privacy/index.html', 'terms/index.html', 'impressum/index.html'];
 for (const route of routes) {
   const html = readFileSync(resolve(root, route), 'utf8');
   assert.doesNotMatch(html, /href="tel:|Telefon:/, `${route}: phone contact must not be published`);
@@ -25,4 +25,8 @@ const product = readFileSync(resolve(root, 'apps/pair-journey/index.html'), 'utf
 assert.match(product, /href="https:\/\/pairjourney\.com\/en\/"/);
 assert.match(product, /href="https:\/\/pairjourney\.com\/en\/support\/"/);
 assert.doesNotMatch(product, /pair-journey\.pages\.dev/);
-console.log(`${routes.length} core pages: metadata, internal links/assets, contacts, sitemap and self-hosted fonts checked.`);
+assert.doesNotMatch(readFileSync(resolve(root, 'terms/index.html'), 'utf8'), /launch review item|draft terms/i);
+const redirects = readFileSync(resolve(root, '_redirects'), 'utf8');
+assert.match(redirects, /\/privacy\/pair-journey\/ https:\/\/pairjourney\.com\/en\/privacy\/ 301/);
+assert.match(redirects, /\/terms\/pair-journey\/ https:\/\/pairjourney\.com\/en\/terms\/ 301/);
+console.log(`${routes.length} core pages: metadata, internal links/assets, contacts, redirects, sitemap and self-hosted fonts checked.`);
