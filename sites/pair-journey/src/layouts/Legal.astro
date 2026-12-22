@@ -6,6 +6,6 @@ interface Props { title: string; description?: string; lastUpdated?: string; lan
 const {title, description, lastUpdated, lang='en'} = Astro.props;
 const section = Astro.url.pathname.split('/')[2] as Section;
 ---
-<Shell {lang} {title} {description} {section}><article class="wrap reading legal">
+<Shell {lang} {title} {description} {section}><article class:list={['wrap reading legal', { 'legal-deletion': section === 'delete-account' }]}>
   <h1>{title.split(' — ')[0]}</h1>{lastUpdated && <p class="muted">{copy[lang].updated} · {lastUpdated}</p>}<slot/>
 </article></Shell>

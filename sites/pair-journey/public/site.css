@@ -134,6 +134,10 @@ footer { background: var(--surface); border-top: 1px solid var(--edge); }
 .legal p,.legal ul,.legal ol,.legal nav { margin-block: 1em; }
 .legal p,.legal li { line-height: 1.72; }
 .legal nav a + a { margin-inline-start: .4rem; }
+.legal-deletion h2 { margin: 1.35em 0 .45em; }
+.legal-deletion p,.legal-deletion ul { margin-block: .7em; }
+.legal-deletion #delete-status:empty { margin: 0; }
+.legal-deletion .actions { gap: .65rem 1rem; }
 .invite { padding-block: clamp(40px,8vw,100px); min-height: 67vh; display: grid; justify-items: center; align-content: start; }
 .invite-card { width: min(100%, 540px); }
 .invite-image { width: 100%; height: 130px; object-fit: cover; }
