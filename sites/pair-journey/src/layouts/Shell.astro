@@ -11,6 +11,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/><title>{title}</title>{description && <meta name="description" content={description}/>}
   {sharedEntry ? <meta name="robots" content="noindex,nofollow"/> : <>
+    <meta property="og:type" content="website"/><meta property="og:site_name" content="Pair Journey"/><meta property="og:title" content={title}/><meta property="og:url" content={canonical}/>{description && <meta property="og:description" content={description}/>}<meta property="og:image" content={new URL("/art/deck-preview.jpg",Astro.site)}/>
     <link rel="canonical" href={canonical}/>{locales.map(l=><link rel="alternate" hreflang={l} href={new URL(page(l,section),Astro.site)}/>)}
   </>}
   <slot name="head"/>

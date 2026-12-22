@@ -5,7 +5,7 @@ import { locales, names, page, type Section, type Locale } from '../data/routes'
 interface Props { lang: Locale; section: Section | 'invite' | 'missing'; part: 'header' | 'footer' }
 const { lang, section, part } = Astro.props;
 const c = copy[lang];
-const destination = (l: Locale) => section === 'invite' ? '/deck/?lang='+l : section === 'missing' ? '/'+l+'/404/' : page(l,section);
+const destination = (l: Locale) => section === 'invite' ? '/deck/?lang='+l : section === 'missing' ? page(l) : page(l,section);
 ---
 {part === 'header' ? <>
 <a class="skip" href="#main">{c.skip}</a>

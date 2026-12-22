@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve('dist');
-const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'support/index.html', 'delete-account/index.html', 'privacy/index.html', 'terms/index.html', 'impressum/index.html'];
+const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'impressum/index.html'];
 for (const route of routes) {
   const html = readFileSync(resolve(root, route), 'utf8');
   assert.doesNotMatch(html, /href="tel:|Telefon:/, `${route}: phone contact must not be published`);
@@ -17,7 +17,10 @@ for (const route of routes) {
 }
 const cssFiles = readdirSync(resolve(root, 'assets')).filter(name => name.endsWith('.css'));
 assert(cssFiles.some(name => readFileSync(resolve(root, 'assets', name), 'utf8').includes('@font-face')), 'Self-hosted fonts missing');
-assert(readFileSync(resolve(root, 'sitemap.xml'), 'utf8').includes('https://victorodukoya.com/delete-account'));
+assert.doesNotMatch(readFileSync(resolve(root, 'sitemap.xml'), 'utf8'), /delete-account/);
+assert.ok(!existsSync(resolve(root, 'delete-account/index.html')), 'Corporate site must not host app account deletion');
+assert.ok(!existsSync(resolve(root, 'apps/pair-journey/deck/index.html')), 'Corporate site must not host deck sharing');
+assert.ok(!existsSync(resolve(root, 'app-ads.txt')), 'App ad publisher file belongs to product site');
 assert(statSync(resolve(root, 'robots.txt')).isFile());
 assert.doesNotMatch(readFileSync(resolve(root, 'apps/index.html'), 'utf8'), /Coming Soon|Web Prototype/, 'App list contains a placeholder');
 assert.match(readFileSync(resolve(root, '404.html'), 'utf8'), /name="robots" content="noindex"/, 'Missing a non-indexable 404 page');
@@ -27,6 +30,6 @@ assert.match(product, /href="https:\/\/pairjourney\.com\/en\/support\/"/);
 assert.doesNotMatch(product, /pair-journey\.pages\.dev/);
 assert.doesNotMatch(readFileSync(resolve(root, 'terms/index.html'), 'utf8'), /launch review item|draft terms/i);
 const redirects = readFileSync(resolve(root, '_redirects'), 'utf8');
-assert.match(redirects, /\/privacy\/pair-journey\/ https:\/\/pairjourney\.com\/en\/privacy\/ 301/);
-assert.match(redirects, /\/terms\/pair-journey\/ https:\/\/pairjourney\.com\/en\/terms\/ 301/);
+assert.doesNotMatch(redirects, /pair-journey|delete-account/, 'No legacy app redirects on corporate site');
+assert.match(readFileSync(resolve(root, 'support/index.html'), 'utf8'), /https:\/\/pairjourney\.com\/en\/delete-account\//);
 console.log(`${routes.length} core pages: metadata, internal links/assets, contacts, redirects, sitemap and self-hosted fonts checked.`);

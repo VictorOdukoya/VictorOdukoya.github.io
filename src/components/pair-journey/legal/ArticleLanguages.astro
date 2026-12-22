@@ -5,5 +5,5 @@ interface Props { section:'privacy'|'terms'|'delete-account'; lang:Locale }
 const {section,lang} = Astro.props;
 ---
 <nav aria-label={{de:'Sprachauswahl',en:'Languages',fr:'Langues'}[lang]}>
-  {locales.filter(l=>l!==lang && (section!=='delete-account' || l!=='de')).map(l=><a href={documentPath(section,l,false)} lang={l} hreflang={l}>{names[l]} </a>)}
+  {locales.filter(l=>l!==lang).map(l=><a href={documentPath(section,l,false)} lang={l} hreflang={l}>{names[l]} </a>)}
 </nav>

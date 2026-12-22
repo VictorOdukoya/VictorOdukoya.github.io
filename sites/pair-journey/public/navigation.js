@@ -22,7 +22,7 @@
   const refreshLinks = () => {
     for (const link of menu.querySelectorAll('[data-language]')) {
       const url = new URL(link.href);
-      url.hash = entry === 'invite' || ['#modi', '#decks', '#data-deletion', '#ai-content-reports'].includes(location.hash) ? location.hash : '';
+      url.hash = entry === 'invite' || ['#modi', '#decks', '#data-deletion', '#ai-content-reports', '#web-deletion-request', '#email-deletion-request', '#deletion-details'].includes(location.hash) ? location.hash : '';
       link.href = url.href;
     }
   };

@@ -23,9 +23,7 @@ export const copy = {
       ['Wie sichere ich meine Decks?', 'Mit Pro kannst du deine lokalen Lerndaten über die Synchronisierung im angemeldeten Konto sichern und auf einem anderen Gerät wiederherstellen.'],
       ['Wie kündige ich Pro?', 'Öffne die Aboverwaltung des App Store oder von Google Play mit dem Konto, über das du Pro abgeschlossen hast.'],
     ],
-    mail: 'Support kontaktieren', account: 'Konto und Daten löschen', accountIntro: 'Du kannst die Löschung in der App oder über den öffentlichen Kontodienst beantragen.',
-    accountSteps: ['Melde dich in Pair Journey an und öffne Einstellungen → Synchronisation → Konto löschen.', 'Ohne Zugriff auf die App kannst du den Web-Antrag oder die E-Mail-Alternative nutzen. Gib niemals dein Passwort oder deinen Anmeldecode an.', 'Ein laufendes Abo kündigst du separat im App Store oder bei Google Play.'],
-    accountAction: 'Zum Löschantrag', accountProvider: 'Kontodienst von Victor Odukoya',
+    mail: 'Support kontaktieren', account: 'Konto und Daten löschen',
   },
   en: {
     switchLanguage: 'Choose language', nav: 'Main navigation', foot: 'Footer navigation', updated: 'Last updated', missing: 'Page not found',
@@ -51,9 +49,7 @@ export const copy = {
       ['How do I back up my decks?', 'With Pro, sign in and use Sync to back up your local learning data and restore it on another device.'],
       ['How do I cancel Pro?', 'Manage the subscription in the App Store or Google Play with the account you used to subscribe.'],
     ],
-    mail: 'Contact support', account: 'Delete your account and data', accountIntro: 'You can request deletion in the app or through the public account service.',
-    accountSteps: ['Sign in to Pair Journey and open Settings → Sync → Delete account.', 'If you cannot access the app, use the online request or the email option. Never send your password or sign-in code.', 'Cancel any active subscription separately in the App Store or Google Play.'],
-    accountAction: 'Open deletion request', accountProvider: 'Account service operated by Victor Odukoya',
+    mail: 'Contact support', account: 'Delete your account and data',
   },
 
 
@@ -80,8 +76,6 @@ export const copy = {
       ['Comment sauvegarder mes jeux ?', 'Avec Pro, connectez-vous et utilisez la synchronisation pour sauvegarder vos données et les restaurer sur un autre appareil.'],
       ['Comment résilier Pro ?', 'Ouvrez les abonnements dans l’App Store ou Google Play avec le compte utilisé lors de l’achat.'],
     ],
-    mail: 'Contacter l’assistance', account: 'Supprimer votre compte et vos données', accountIntro: 'Vous pouvez demander la suppression dans l’application ou auprès du service de gestion des comptes.',
-    accountSteps: ['Connectez-vous à Pair Journey, puis ouvrez Réglages → Synchronisation → Supprimer le compte.', 'Sans accès à l’application, utilisez la demande en ligne ou écrivez à l’assistance. Gardez votre mot de passe et vos codes de connexion confidentiels.', 'Résiliez séparément tout abonnement actif dans l’App Store ou Google Play.'],
-    accountAction: 'Ouvrir la demande de suppression', accountProvider: 'Service de gestion des comptes de Victor Odukoya',
+    mail: 'Contacter l’assistance', account: 'Supprimer votre compte et vos données',
   },
 };

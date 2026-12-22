@@ -5,3 +5,12 @@
   X-Robots-Tag: noindex, nofollow
 https://pair-journey.pages.dev/*
   X-Robots-Tag: noindex
+/de/delete-account/*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/en/delete-account/*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/fr/delete-account/*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store

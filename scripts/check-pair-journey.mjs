@@ -10,6 +10,7 @@ const sections = ['', 'support/', 'privacy/', 'terms/', 'delete-account/', 'impr
 assert.deepEqual(new Set(urls), new Set(locales.flatMap(lang => sections.map(section => '/' + lang + '/' + section))));
 for (const route of [...urls, '/deck/']) {
   const html = read(route.slice(1) + 'index.html');
+  assert.doesNotMatch(html, /https:\/\/victorodukoya\.com/, route+' must not depend on business domain');
   assert.match(html, /id="main"/, route);
   if (route !== '/deck/') {
     const [, lang, ...suffix] = route.split('/');
@@ -56,6 +57,11 @@ for (const lang of locales) {
   assert.match(privacy, /Cloudflare Pages/, lang+' website hosting disclosure');
   assert.match(privacy, /https:\/\/www\.cloudflare\.com\/cloudflare-customer-dpa\//, lang+' transfer safeguards');
   assert.match(privacy, /id="ai-content-reports"/, lang+' report anchor');
+  const deletion = read(lang+'/delete-account/index.html');
+  for (const id of ['web-deletion-request', 'google-sign-in', 'email-deletion-request', 'confirm-deletion', 'delete-account']) assert.ok(deletion.includes('id="'+id+'"'), lang+' deletion '+id);
+  assert.match(deletion, /mailto:support@pairjourney\.com/, lang+' deletion email fallback');
+  assert.match(deletion, /id="delete-account" disabled/, lang+' deletion needs explicit confirmation');
+  if (process.env.PUBLIC_SUPABASE_URL && process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY) assert.match(deletion, /data-enabled="true"/, lang+' online deletion configured');
   const terms = read(lang+'/terms/index.html');
   assert.match(terms, /30 (?:KI-Generierungen|AI generations|générations par IA)/, lang+' trial allowance unchanged');
   assert.match(terms, /200 (?:KI-Generierungen|AI generations|générations par IA)/, lang+' paid allowance unchanged');
@@ -76,7 +82,10 @@ assert.ok(!read('en/terms/index.html').includes('Nutzungsbedingungen für Pair J
 assert.ok(!read('en/privacy/index.html').includes('Vor dem Absenden'));
 for (const lang of locales) assert.ok(read(lang+'/privacy/index.html').includes('id="data-deletion"'));
 assert.ok(!readdirSync(output).includes('sample.js'));
-assert.equal(read('app-ads.txt'), readFileSync(new URL('../public/app-ads.txt', import.meta.url), 'utf8'));
+assert.doesNotMatch(read('404.html'), /href="\/(de|en|fr)\/404\//);
+assert.ok(read('deck/deck.js').includes('/functions/v1/deck-share'));
+assert.match(inviteHtml, /id="install"/);
+assert.equal(read('app-ads.txt'), readFileSync(new URL('../sites/pair-journey/public/app-ads.txt', import.meta.url), 'utf8'));
 assert.ok(JSON.parse(read('.well-known/assetlinks.json')).length);
 assert.ok(JSON.parse(read('.well-known/apple-app-site-association')).applinks.details.length);
 console.log(urls.length + ' product pages, deck entry, internal links, fragments, app associations and ad publisher file verified.');

@@ -1,5 +1,1 @@
-
-/.well-known/apple-app-site-association
-  Content-Type: application/json
-/apps/pair-journey/deck/*
-  Referrer-Policy: no-referrer
+# Corporate website has no application association files.
