@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve('dist');
-const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'support/index.html', 'privacy/index.html', 'terms/index.html', 'impressum/index.html'];
+const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'support/index.html', 'contact/index.html', 'privacy/index.html', 'terms/index.html', 'impressum/index.html'];
 for (const route of routes) {
   const html = readFileSync(resolve(root, route), 'utf8');
   assert.doesNotMatch(html, /href="tel:|Telefon:/, `${route}: phone contact must not be published`);
@@ -32,4 +32,11 @@ assert.doesNotMatch(readFileSync(resolve(root, 'terms/index.html'), 'utf8'), /la
 const redirects = readFileSync(resolve(root, '_redirects'), 'utf8');
 assert.doesNotMatch(redirects, /pair-journey|delete-account/, 'No legacy app redirects on corporate site');
 assert.match(readFileSync(resolve(root, 'support/index.html'), 'utf8'), /https:\/\/pairjourney\.com\/en\/delete-account\//);
+assert.match(readFileSync(resolve(root, 'impressum/index.html'), 'utf8'), /href="\/contact\/"/);
+const contact = readFileSync(resolve(root, 'contact/index.html'), 'utf8');
+assert.match(contact, /data-contact-form/);
+assert.match(contact, /href="mailto:support@victorodukoya.com"/);
+assert.match(contact, /type="submit" disabled/);
+assert.deepEqual(JSON.parse(readFileSync(resolve(root, '_routes.json'), 'utf8')).include, ['/api/contact', '/api/contact-config']);
+assert.match(readFileSync(resolve(root, '_worker.js'), 'utf8'), /turnstile\/v0\/siteverify/);
 console.log(`${routes.length} core pages: metadata, internal links/assets, contacts, redirects, sitemap and self-hosted fonts checked.`);

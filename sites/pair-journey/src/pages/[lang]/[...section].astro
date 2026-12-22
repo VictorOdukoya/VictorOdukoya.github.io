@@ -1,6 +1,7 @@
 ---
 import Home from '../../components/Home.astro';
 import Help from '../../components/Help.astro';
+import Contact from '../../components/Contact.astro';
 import Legal from '../../layouts/Legal.astro';
 import Privacy from '../../../../../src/components/pair-journey/legal/Privacy.astro';
 import PrivacyDe from '../../../../../src/components/pair-journey/legal/PrivacyDe.astro';
@@ -21,8 +22,9 @@ const privacy = {de:PrivacyDe,en:Privacy,fr:PrivacyFr};
 const PrivacyDocument = privacy[lang];
 ---
 {section==='home' ? <Home {lang}/> :
+ section==='contact' ? <Contact {lang}/> :
  section==='privacy' ? <PrivacyDocument layout={Legal} product/> :
  section==='terms' ? (lang==='fr' ? <TermsFr layout={Legal} product/> : <Terms layout={Legal} product {lang}/>) :
- section==='impressum' ? <Legal {lang} title={copy[lang].imprint + ' — Pair Journey'}><ProviderIdentity {lang} email="support@pairjourney.com"/></Legal> :
+ section==='impressum' ? <Legal {lang} title={copy[lang].imprint + ' — Pair Journey'}><ProviderIdentity {lang} email="support@pairjourney.com" contactPath={`/${lang}/contact/`}/></Legal> :
  section==='delete-account' ? <AccountDeletion {lang}/> :
  <Help {lang}/>}

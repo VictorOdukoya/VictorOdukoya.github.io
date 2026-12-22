@@ -1,12 +1,13 @@
 ---
-interface Props { lang?: 'de' | 'en' | 'fr'; email?: string }
-const { lang = 'de', email = 'support@victorodukoya.com' } = Astro.props;
+interface Props { lang?: 'de' | 'en' | 'fr'; email?: string; contactPath?: string }
+const { lang = 'de', email = 'support@victorodukoya.com', contactPath = '/contact/' } = Astro.props;
 const labels = {
   de: {
     provider: 'Angaben gemäß § 5 DDG',
     activity: 'Softwareentwicklung und digitale Dienste',
     country: 'Deutschland',
     contact: 'Kontakt',
+    contactForm: 'Kontaktformular',
     taxId: 'Umsatzsteuer-ID',
     taxDescription: 'Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz',
   },
@@ -15,6 +16,7 @@ const labels = {
     activity: 'Software development and digital services',
     country: 'Germany',
     contact: 'Contact',
+    contactForm: 'Contact form',
     taxId: 'VAT identification number',
     taxDescription: 'VAT identification number under Section 27a of the German VAT Act',
   },
@@ -23,6 +25,7 @@ const labels = {
     activity: 'Développement de logiciels et services numériques',
     country: 'Allemagne',
     contact: 'Contact',
+    contactForm: 'Formulaire de contact',
     taxId: 'Numéro d’identification à la TVA',
     taxDescription: 'Numéro d’identification à la TVA selon l’article 27a de la loi allemande sur la TVA',
   },
@@ -39,7 +42,7 @@ const labels = {
 </p>
 
 <h2>{labels.contact}</h2>
-<p><a href={'mailto:' + email}>{email}</a></p>
+<p><a href={'mailto:' + email}>{email}</a><br/><a href={contactPath}>{labels.contactForm}</a></p>
 
 <h2>{labels.taxId}</h2>
 <p>{labels.taxDescription}<br />DE460899458</p>

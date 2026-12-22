@@ -1,0 +1,13 @@
+---
+import Shell from '../layouts/Shell.astro';
+import ContactForm from '../../../../src/components/common/ContactForm.astro';
+import {page, type Locale} from '../data/routes';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const title = { de: 'Kontakt', en: 'Contact', fr: 'Contact' }[lang];
+---
+<Shell {lang} title={title+' · Pair Journey'} description={title+' · Pair Journey'} section="contact">
+  <article class="wrap reading"><h1>{title}</h1>
+    <ContactForm {lang} email="support@pairjourney.com" privacy={page(lang, 'privacy')} />
+  </article>
+</Shell>

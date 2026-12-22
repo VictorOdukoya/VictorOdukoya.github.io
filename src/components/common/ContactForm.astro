@@ -1,0 +1,66 @@
+---
+interface Props { lang: 'de' | 'en' | 'fr'; email: string; privacy: string }
+const { lang, email, privacy } = Astro.props;
+const texts = {
+  de: {
+    intro: 'Schreib uns direkt. Wir antworten per E-Mail.', name: 'Dein Name (optional)', email: 'Deine E-Mail-Adresse', message: 'Deine Nachricht',
+    hint: 'Bitte sende keine Passwörter, Anmeldecodes oder Zahlungsdaten.', privacy: 'Wie wir deine Anfrage und den Spamschutz verarbeiten, steht in unserer Datenschutzerklärung.', link: 'Datenschutzerklärung',
+    mail: 'Alternativ erreichst du uns per E-Mail:', send: 'Nachricht senden', loading: 'Spamschutz wird geladen …', ready: 'Schließe bei Bedarf die Sicherheitsprüfung ab.',
+    sending: 'Nachricht wird gesendet …', success: 'Danke! Deine Nachricht wurde zum Versand angenommen.', error: 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder nutze die E-Mail-Adresse.',
+    challenge: 'Die Sicherheitsprüfung ist abgelaufen. Bitte wiederhole sie.', invalid: 'Bitte überprüfe deine Angaben.', nojs: 'Für das Formular ist JavaScript zur Sicherheitsprüfung erforderlich. Du kannst uns alternativ direkt per E-Mail schreiben.',
+  },
+  en: {
+    intro: 'Send us a message directly. We’ll reply by email.', name: 'Your name (optional)', email: 'Your email address', message: 'Your message',
+    hint: 'Please do not include passwords, sign-in codes or payment details.', privacy: 'Our privacy policy explains how your inquiry and spam protection are handled.', link: 'Privacy policy',
+    mail: 'You can also reach us by email:', send: 'Send message', loading: 'Loading spam protection…', ready: 'Complete the security check if prompted.',
+    sending: 'Sending your message…', success: 'Thank you! Your message has been accepted for delivery.', error: 'Your message could not be sent. Please try again or email us directly.',
+    challenge: 'The security check has expired. Please try it again.', invalid: 'Please check the information you entered.', nojs: 'The form requires JavaScript for spam protection. You can email us directly instead.',
+  },
+  fr: {
+    intro: 'Écrivez-nous directement. Nous vous répondrons par courriel.', name: 'Votre nom (facultatif)', email: 'Votre adresse courriel', message: 'Votre message',
+    hint: 'N’envoyez pas de mots de passe, de codes de connexion ni de données de paiement.', privacy: 'Notre politique explique le traitement de votre demande et la protection contre les messages indésirables.', link: 'Politique de confidentialité',
+    mail: 'Vous pouvez aussi nous écrire par courriel :', send: 'Envoyer le message', loading: 'Chargement de la protection…', ready: 'Effectuez la vérification de sécurité si nécessaire.',
+    sending: 'Envoi en cours…', success: 'Merci ! Votre message a été accepté pour envoi.', error: 'Votre message n’a pas pu être envoyé. Réessayez ou écrivez-nous directement.',
+    challenge: 'La vérification de sécurité a expiré. Veuillez la recommencer.', invalid: 'Veuillez vérifier les renseignements saisis.', nojs: 'Le formulaire nécessite JavaScript pour la vérification de sécurité. Vous pouvez nous écrire directement.',
+  },
+}[lang];
+---
+<div class="contact-box">
+  <p>{texts.intro}</p>
+  <form method="post" action="/api/contact" class="contact-form" data-contact-form data-messages={JSON.stringify(texts)}>
+    <label>{texts.name}<input name="name" type="text" autocomplete="name" maxlength="120" /></label>
+    <label>{texts.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+    <label>{texts.message}<textarea name="message" rows="6" maxlength="3000" required aria-describedby="contact-hint"></textarea></label>
+    <p class="contact-small" id="contact-hint">{texts.hint}</p>
+    <div hidden aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="contact-small">{texts.privacy} <a href={privacy}>{texts.link}</a>.</p>
+    <div class="contact-challenge" data-contact-challenge></div>
+    <button class="contact-send" type="submit" disabled>{texts.send}</button>
+    <p role="status" aria-live="polite" data-contact-status>{texts.loading}</p>
+    <noscript><p>{texts.nojs}</p></noscript>
+  </form>
+  <p class="contact-alternative">{texts.mail} <a href={'mailto:' + email}>{email}</a></p>
+</div>
+<style>
+  .contact-box { max-width: 42rem; color: inherit; }
+  .contact-form { display: grid; gap: .85rem; margin-block: 1.6rem; }
+  .contact-form label { display: grid; gap: .35rem; font-weight: 650; }
+  .contact-form input, .contact-form textarea { width: 100%; color: inherit; font: inherit; background: light-dark(#fff, #172033); padding: .8rem 1rem; border: 1px solid light-dark(#a6b0bd, #52627a); border-radius: .65rem; }
+  :global(.dark) .contact-form input, :global(.dark) .contact-form textarea { background: #172033; border-color: #52627a; }
+  .contact-form textarea { resize: vertical; min-height: 9rem; }
+  .contact-form input:focus-visible, .contact-form textarea:focus-visible, .contact-send:focus-visible { outline: 3px solid #5597ef; outline-offset: 3px; }
+  .contact-form p { margin: 0; }
+  .contact-form .contact-small { font-size: .9rem; font-weight: normal; }
+  .contact-challenge { min-height: 1rem; max-width: 100%; }
+  .contact-send { width: fit-content; max-width: 100%; min-height: 44px; padding: .7rem 1.15rem; background: #1264d8; color: #fff; font: inherit; font-weight: 750; border: none; border-radius: .65rem; cursor: pointer; }
+  .contact-send:disabled { opacity: .6; cursor: not-allowed; }
+  :global(.dark) .contact-alternative { border-color: #3a4659; }
+  [data-contact-status] { min-height: 1.5em; margin: 0; }
+  .contact-alternative { padding-block-start: 1rem; border-top: 1px solid light-dark(#d1d5db, #3a4659); overflow-wrap: anywhere; }
+</style>
+<script>
+  import { initializeContact } from '../../lib/contact/client.mjs';
+  initializeContact();
+  // The corporate site uses Astro's client-side navigation. The product site uses full loads.
+  document.addEventListener('astro:page-load', initializeContact);
+</script>

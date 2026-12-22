@@ -6,7 +6,7 @@ const output = new URL('../dist-pair-journey/', import.meta.url);
 const read = path => readFileSync(new URL(path, output), 'utf8');
 const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/pairjourney\.com([^<]+)<\/loc>/g)].map(match => match[1]);
 const locales = ['de','en','fr'];
-const sections = ['', 'support/', 'privacy/', 'terms/', 'delete-account/', 'impressum/'];
+const sections = ['', 'support/', 'privacy/', 'terms/', 'delete-account/', 'impressum/', 'contact/'];
 assert.deepEqual(new Set(urls), new Set(locales.flatMap(lang => sections.map(section => '/' + lang + '/' + section))));
 for (const route of [...urls, '/deck/']) {
   const html = read(route.slice(1) + 'index.html');
@@ -53,6 +53,11 @@ for (const lang of locales) {
     assert.match(legal, /Victor Odukoya/, lang+' '+section+' identity');
     assert.doesNotMatch(legal, /Victor Junior Olufunto Agbolade Odukoya/, lang+' '+section+' short provider name');
   }
+  assert.match(read(lang+'/impressum/index.html'), new RegExp('href="/'+lang+'/contact/"'));
+  const contact = read(lang+'/contact/index.html');
+  assert.match(contact, /data-contact-form/);
+  assert.match(contact, /href="mailto:support@pairjourney.com"/);
+  assert.match(contact, /type="submit" disabled/);
   const privacy = read(lang+'/privacy/index.html');
   assert.match(privacy, /Cloudflare Pages/, lang+' website hosting disclosure');
   assert.match(privacy, /https:\/\/www\.cloudflare\.com\/cloudflare-customer-dpa\//, lang+' transfer safeguards');
@@ -88,4 +93,6 @@ assert.match(inviteHtml, /id="install"/);
 assert.equal(read('app-ads.txt'), readFileSync(new URL('../sites/pair-journey/public/app-ads.txt', import.meta.url), 'utf8'));
 assert.ok(JSON.parse(read('.well-known/assetlinks.json')).length);
 assert.ok(JSON.parse(read('.well-known/apple-app-site-association')).applinks.details.length);
+assert.deepEqual(JSON.parse(read('_routes.json')).include, ['/api/contact', '/api/contact-config']);
+assert.match(read('_worker.js'), /turnstile\/v0\/siteverify/);
 console.log(urls.length + ' product pages, deck entry, internal links, fragments, app associations and ad publisher file verified.');

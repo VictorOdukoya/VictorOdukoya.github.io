@@ -1,4 +1,5 @@
 import { build } from 'astro';
+import { prepareContactWorker } from './prepare-contact-worker.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -10,3 +11,5 @@ await build({
   outDir: fileURLToPath(output),
   trailingSlash: 'always',
 });
+
+prepareContactWorker(output);
