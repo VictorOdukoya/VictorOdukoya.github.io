@@ -20,3 +20,5 @@ Both sites keep their existing visual identity and the independent product/busin
 ## Legal editorial boundaries
 
 Sources: [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html), [CJEU C-298/07](https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?num=C-298%2F07), [GDPR Arts. 12–13](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/), [Art. 246a § 1 EGBGB](https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html), [Apple EU trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/). The websites have no direct checkout; the form supplements the published email address. This is not a blanket exemption from separate telephone disclosures for consumer distance contracts or store trader listings. Do not remove any telephone information from store metadata. This editorial check is not a formal legal opinion.
+
+Follow-up (22 December, 17:36 CET): Victor explicitly approved publication of his separate business mobile number in both website legal notices. No personal telephone number or store settings changed.

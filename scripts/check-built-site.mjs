@@ -6,7 +6,8 @@ const root = resolve('dist');
 const routes = ['index.html', 'apps/index.html', 'apps/pair-journey/index.html', 'contact/index.html', 'privacy/index.html', 'terms/index.html', 'impressum/index.html'];
 for (const route of routes) {
   const html = readFileSync(resolve(root, route), 'utf8');
-  assert.doesNotMatch(html, /href="tel:|Telefon:/, `${route}: phone contact must not be published`);
+  const phoneLinks = [...html.matchAll(/href="tel:([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(phoneLinks, route === 'impressum/index.html' ? ['+4915204457187'] : [], `${route}: only the approved business telephone may appear in the legal notice`);
   assert.doesNotMatch(html, /github\.com\/victorOduk(?:["/?#]|$)/i, `${route}: outdated GitHub profile link`);
   assert.match(html, /href="https:\/\/github\.com\/VictorOdukoya"/, `${route}: correct GitHub profile missing`);
   assert.match(html, /rel="canonical" href="https:\/\/victorodukoya\.com\//, `${route}: production canonical missing`);

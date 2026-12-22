@@ -65,6 +65,7 @@ for (const lang of locales) {
     assert.doesNotMatch(legal, /Victor Junior Olufunto Agbolade Odukoya/, lang+' '+section+' short provider name');
   }
   assert.match(read(lang+'/impressum/index.html'), new RegExp('href="/'+lang+'/contact/"'));
+  assert.deepEqual([...read(lang+'/impressum/index.html').matchAll(/href="tel:([^"]+)"/g)].map(match => match[1]), ['+4915204457187'], lang+' approved business phone');
   const contact = read(lang+'/contact/index.html');
   assert.match(contact, /data-contact-form/);
   assert.match(contact, /href="mailto:support@pairjourney.com"/);
