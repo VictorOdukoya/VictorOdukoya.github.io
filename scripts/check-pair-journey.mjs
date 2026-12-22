@@ -37,6 +37,16 @@ for (const route of [...urls, '/deck/']) {
     }
   }
 }
+const marketing = {
+  de: [/30 KI-Generierungen/, /insgesamt/, /drei Tage kostenlos/, /angezeigte Jahrespreis/, /fristgerechte Kündigung/, /jährlich automatisch/, /200 KI-Generierungen/, /bezahltem Abomonat/, /30 Paaren/, /einmalig kostenlos/, /ohne Abo/],
+  en: [/30 AI generations in total/, /free for three days/, /annual price shown/, /cancel in time/, /automatically each year/, /200 AI generations/, /paid subscription month/, /30 pairs/, /one free AI deck/, /without a subscription/],
+  fr: [/30 générations par IA au total/, /gratuitement pendant trois jours/, /prix annuel affiché/, /résiliation dans les délais/, /automatiquement l’abonnement chaque année/, /200 générations par IA/, /mois d’abonnement payé/, /30 paires/, /une seule fois/, /sans abonnement/],
+};
+const deletionFacts = {
+  de: [/Die Löschung ist endgültig/, /Lokale|lokale/, /nicht gekündigt/, /Apple, Google, E-Mail-Code oder Passwort/, /keine Passwörter, Anmeldecodes oder Zahlungsdaten/, /Konto behalten/],
+  en: [/Deletion is permanent/, /local data|local decks/, /does not cancel/, /Apple, Google, email code or password/, /Never send passwords, sign-in codes or payment details/, /keep your account/],
+  fr: [/La suppression est définitive/, /enregistrés localement/, /ne résilie pas/, /Apple, Google, code par courriel ou mot de passe/, /N’envoyez aucun mot de passe, code de connexion ni renseignement de paiement/, /conserver le compte/],
+};
 const guestIntro = {
   de: /kostenlos und ohne Konto mit fertigen Decks/,
   en: /Start for free with a ready-made deck[^.]+without creating an account/,
@@ -47,6 +57,7 @@ for (const lang of locales) {
   const home = read(lang+'/index.html');
   assert.ok(home.includes('src="'+game+'"'), lang+' gameplay screenshot');
   assert.match(home, guestIntro[lang], lang+' guest starter decks');
+  for (const fact of marketing[lang]) assert.match(home, fact, lang+' exact offer disclosure '+fact);
   assert.ok(read(lang+'/impressum/index.html').includes('href="mailto:support@pairjourney.com"'));
   for (const section of ['impressum', 'privacy', 'terms']) {
     const legal = read(lang+'/'+section+'/index.html');
@@ -65,6 +76,7 @@ for (const lang of locales) {
   const deletion = read(lang+'/delete-account/index.html');
   for (const id of ['web-deletion-request', 'google-sign-in', 'email-deletion-request', 'confirm-deletion', 'delete-account']) assert.ok(deletion.includes('id="'+id+'"'), lang+' deletion '+id);
   assert.match(deletion, /mailto:support@pairjourney\.com/, lang+' deletion email fallback');
+  for (const fact of deletionFacts[lang]) assert.match(deletion, fact, lang+' deletion safety '+fact);
   assert.match(deletion, /id="delete-account" disabled/, lang+' deletion needs explicit confirmation');
   if (process.env.PUBLIC_SUPABASE_URL && process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY) assert.match(deletion, /data-enabled="true"/, lang+' online deletion configured');
   const terms = read(lang+'/terms/index.html');
