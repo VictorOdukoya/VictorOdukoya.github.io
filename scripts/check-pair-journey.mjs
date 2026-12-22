@@ -47,6 +47,18 @@ for (const lang of locales) {
   assert.ok(home.includes('src="'+game+'"'), lang+' gameplay screenshot');
   assert.match(home, guestIntro[lang], lang+' guest starter decks');
   assert.ok(read(lang+'/impressum/index.html').includes('href="mailto:support@pairjourney.com"'));
+  for (const section of ['impressum', 'privacy', 'terms']) {
+    const legal = read(lang+'/'+section+'/index.html');
+    assert.match(legal, /Victor Odukoya/, lang+' '+section+' identity');
+    assert.doesNotMatch(legal, /Victor Junior Olufunto Agbolade Odukoya/, lang+' '+section+' short provider name');
+  }
+  const privacy = read(lang+'/privacy/index.html');
+  assert.match(privacy, /Cloudflare Pages/, lang+' website hosting disclosure');
+  assert.match(privacy, /https:\/\/www\.cloudflare\.com\/cloudflare-customer-dpa\//, lang+' transfer safeguards');
+  assert.match(privacy, /id="ai-content-reports"/, lang+' report anchor');
+  const terms = read(lang+'/terms/index.html');
+  assert.match(terms, /30 (?:KI-Generierungen|AI generations|générations par IA)/, lang+' trial allowance unchanged');
+  assert.match(terms, /200 (?:KI-Generierungen|AI generations|générations par IA)/, lang+' paid allowance unchanged');
 }
 const inviteHtml = read('deck/index.html');
 const inviteHead = inviteHtml.match(/<head>([\s\S]*?)<\/head>/)[1];

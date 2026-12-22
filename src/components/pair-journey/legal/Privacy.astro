@@ -5,10 +5,26 @@ interface Props { layout: typeof import('../../../layouts/LegalLayout.astro').de
 const { layout: Layout, product = false } = Astro.props;
 ---
 
-<Layout lang="en" title="Pair Journey Privacy Policy — Victor Odukoya" description="How Pair Journey handles learning data, sign-in, purchases, AI requests and deletion." lastUpdated="December 21, 2026">
+<Layout lang="en" title="Pair Journey Privacy Policy — Victor Odukoya" description="How Pair Journey handles learning data, sign-in, purchases, AI requests and deletion." lastUpdated="December 22, 2026">
   {!product && <ArticleLanguages lang="en" section="privacy"/>}
-  <p>You can learn in Pair Journey without creating an account. This notice covers the Android and iOS apps and the online services used by the app. Pair Journey is intended for adults aged 18 and over.</p>
-  <p>The controller is Victor Junior Olufunto Agbolade Odukoya, Pappelweg 4, 53177 Bonn, Germany. For privacy requests, write to <a href="mailto:support@pairjourney.com">support@pairjourney.com</a>.</p>
+  <p>You can learn in Pair Journey without creating an account. This notice covers the pairjourney.com website, the Android and iOS apps, and their online services. Pair Journey is intended for adults aged 18 and over.</p>
+  <p>The controller is Victor Odukoya, Pappelweg 4, 53177 Bonn, Germany. For privacy requests, write to <a href="mailto:support@pairjourney.com">support@pairjourney.com</a>.</p>
+
+  <h2>Privacy at a glance</h2>
+  <ul>
+    <li>You can study without an account. Learning data stays on your device unless you send it through an online feature.</li>
+    <li>Cloud backup is optional. We send AI requests to OpenAI with your consent.</li>
+    <li>The free app can show ads. You can change your privacy choices in Settings.</li>
+    <li>You can delete your cloud backup or account and request a copy of your data.</li>
+  </ul>
+
+  <h2>Visiting our website</h2>
+  <p>We use Cloudflare Pages (Cloudflare, Inc., United States) to host pairjourney.com. When you visit, Cloudflare receives technical request information such as your IP address, time of access, requested page and browser information. This is necessary to deliver the site and protect it against disruption and abuse (GDPR Article 6(1)(f)).</p>
+  <p><strong>Processing and retention.</strong> Cloudflare may process this information in its global network. Technical logs are retained as long as needed for service delivery, security and troubleshooting. Cloudflare identifies the EU-US Data Privacy Framework and the EU Standard Contractual Clauses among its international transfer safeguards. See the <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare data processing agreement</a> and <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>, or contact us about the applicable safeguards and how to obtain a copy.</p>
+  <p><strong>Appearance.</strong> When you choose light, dark or system appearance, your browser saves that preference locally until you change it or clear your browser data. It is not sent to our server and is used only to remember your requested appearance (Section 25(2)(2) TDDDG and, where personal data is involved, GDPR Article 6(1)(f)). The website serves its fonts and regular scripts from the same host; advertising in the app is separate.</p>
+  <p><strong>Shared decks.</strong> When you open a shared deck link, your browser sends the sharing identifier to the corresponding Supabase service to request a preview. It receives the title, pair count and language if available. We process the data necessary for this requested preview (GDPR Article 6(1)(b) or (f)).</p>
+  <p><strong>Account deletion.</strong> The account deletion page links to the account service at victorodukoya.com, where you may verify ownership and request deletion.</p>
+  <p><strong>Contact.</strong> If you email us, we process your address and message to respond; we retain them as needed to resolve the inquiry and meet any legal retention duties (GDPR Article 6(1)(b), (f) or (c)).</p>
 
   <h2>Learning on your device</h2>
   <p>Your decks, card texts, groups, mistakes, round history, progress and preferences are stored on your device. Practice and streak reminders use the device’s notification system. Opening a stored deck or playing a round offline does not send its contents to us. Device backups are subject to your operating system’s settings.</p>
@@ -19,9 +35,11 @@ const { layout: Layout, product = false } = Astro.props;
   <p>The first time you sign in with an email code, confirming it creates your account. Later codes sign you back in. You can also register with a password or reset it after confirming your email address. Supabase uses Resend to deliver these codes. Resend processes your email address, the message containing the code, and delivery information such as time and delivery status. Never send support your code or password.</p>
   <p>If you use Pro cloud backup, Supabase stores a private snapshot under your account ID. It includes decks, groups, settings, learning states, achievements and activity history, including rounds and mistakes. Automatic backup can update this snapshot when enabled. A successful new backup replaces the previous cloud snapshot. The connection is encrypted in transit. The server can read the snapshot. Signing out keeps your local learning data on the device.</p>
 
+  <h2>Sharing decks</h2>
+  <p>When you explicitly create a deck link, we store a snapshot of the whole deck. Anyone with the link or QR code can save a copy. Your learning progress and original AI inputs are excluded. You can revoke all links to a deck in its sharing screen. Copies already imported remain on the recipients’ devices. Deleting your account removes your shared snapshots.</p>
+
   <h2>Generating or editing learning material with AI</h2>
   <p>If you choose a study photo, creating the deck sends a resized copy without EXIF metadata to OpenAI through our server. The app does not include this photo in the saved deck or links. The server keeps the generated text for your account to recover an interrupted download and removes it after the app confirms saving it, or when the account is deleted.</p>
-  <p>When you explicitly create a deck link, we store a snapshot of the whole deck. Anyone with the link or QR code can save a copy. Your learning progress and original AI inputs are excluded. You can revoke all links to a deck in its sharing screen. Copies already imported remain on the recipients’ devices. Deleting your account removes your shared snapshots.</p>
   <p>Before your first AI request, Pair Journey asks for permission to send the material needed for that action to OpenAI through our server. A new deck uses your topic, instructions and language. Editing, expanding or preparing a lesson may also send the deck title, subject, selected terms, answers, explanations or examples. Avoid entering confidential or personal details. Results return to your device and can be included in a cloud backup.</p>
   <p>Our server checks your account and tracks whether you have used your one free AI deck. For Pro, it checks your subscription and usage for the paid subscription month. It keeps account-linked request and quota records. The OpenAI request contains the learning material and generation instructions. Pair Journey excludes your sign-in credentials, account ID and billing ID from that request. It disables storage for later retrieval via the Responses API. OpenAI’s standard API abuse-monitoring logs can retain request or response content for up to 30 days, or longer where legally required. <a href="https://platform.openai.com/docs/guides/your-data">OpenAI API data controls</a></p>
   <p>You can withdraw permission in Settings → Privacy. Withdrawal stops future AI requests until you consent again. OpenAI may process submitted material outside the European Economic Area (EEA).</p>
