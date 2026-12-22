@@ -1,18 +1,18 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { productOrigin } from '../../data/pair-journey';
+import { productOrigin, pairJourneySummary } from '../../data/pair-journey';
 ---
-<PageLayout title="Pair Journey — Victor Odukoya" description="Pair Journey, a learning game for iOS and Android developed by Victor Odukoya.">
-  <section class="container-custom pt-32 pb-20">
-    <div class="max-w-3xl mx-auto">
+<PageLayout title="Pair Journey — Victor Odukoya" description={pairJourneySummary.description}>
+  <section class="container-custom pt-40 pb-24">
+    <div class="max-w-3xl">
       <a class="link-underline" href="/apps/">All apps</a>
-      <h1 class="mt-8 text-4xl sm:text-6xl font-display font-bold">Pair Journey</h1>
-      <p class="mt-5 text-xl leading-relaxed">A learning game for iOS and Android by Victor Odukoya. Match pairs, practise your own material and share whole decks with friends.</p>
+      <h1 class="mt-6 text-4xl sm:text-5xl font-display font-bold">Pair Journey</h1>
+      <p class="mt-4 text-lg leading-relaxed">{pairJourneySummary.description}</p>
+      <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">{pairJourneySummary.platforms.join(' · ')}</p>
       <div class="mt-8 flex flex-wrap gap-4" id="faq">
-        <a class="btn-gradient" href={productOrigin + '/en/'}>Explore Pair Journey</a>
-        <a class="btn-secondary" href={productOrigin + '/en/support/'}>Pair Journey help</a>
+        <a class="btn-gradient" href={productOrigin + '/en/'}>Visit app website</a>
+        <a class="btn-secondary" href={productOrigin + '/en/support/'}>App support</a>
       </div>
-      <p class="mt-10 text-sm"><a class="link-underline" href="/impressum/">Publisher information</a> · <a class="link-underline" href={productOrigin + '/en/support/'}>App support</a> · <a class="link-underline" href={productOrigin + '/en/delete-account/'}>Delete account</a></p>
     </div>
   </section>
 </PageLayout>

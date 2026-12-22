@@ -1,7 +1,9 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { productOrigin } from '../data/pair-journey';
 import ContactForm from '../components/common/ContactForm.astro';
 ---
 <LegalLayout lang="en" title="Contact — Victor Odukoya" description="Contact Victor Odukoya for general publisher and business inquiries.">
+  <p>For help with Pair Journey, visit <a href={productOrigin + '/en/support/'}>Pair Journey support</a>.</p>
   <ContactForm lang="en" email="support@victorodukoya.com" privacy="/privacy/" />
 </LegalLayout>

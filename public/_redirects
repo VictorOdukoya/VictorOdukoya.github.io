@@ -1,1 +1,4 @@
 # No product routes are served on the business site.
+
+/support /contact/ 301
+/support/ /contact/ 301
